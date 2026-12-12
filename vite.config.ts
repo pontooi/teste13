@@ -25,6 +25,22 @@ export default defineConfig(() => {
         '@': path.resolve('.'),
       },
     },
+    build: {
+      sourcemap: true,
+      target: 'es2022',
+      rolldownOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
+              return 'vendor-react';
+            }
+            if (id.includes('node_modules/lucide-react')) {
+              return 'vendor-icons';
+            }
+          },
+        },
+      },
+    },
     server: {
       // Porta 3000 exigida pelo ambiente de execução do AI Studio
       port: 3000,

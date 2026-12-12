@@ -1,18 +1,35 @@
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { DualDevProvider, useDualDev } from './context/DualDevContext';
-import { Navbar } from './components/Navbar';
-import { TelemetryWidget } from './components/TelemetryWidget';
-import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { CookieConsent } from './components/CookieConsent';
 import { AccessGatePage } from './pages/AccessGatePage';
-import { HomePage } from './pages/HomePage';
-import { AcademiaPage } from './pages/AcademiaPage';
-import { PlaygroundPage } from './pages/PlaygroundPage';
-import { ConquistasPage } from './pages/ConquistasPage';
-import { SobrePage } from './pages/SobrePage';
+
+const Navbar = lazy(() => import('./components/Navbar').then((m) => ({ default: m.Navbar })));
+const TelemetryWidget = lazy(() =>
+  import('./components/TelemetryWidget').then((m) => ({ default: m.TelemetryWidget }))
+);
+const PrivacyPolicyModal = lazy(() =>
+  import('./components/PrivacyPolicyModal').then((m) => ({ default: m.PrivacyPolicyModal }))
+);
+const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
+const AcademiaPage = lazy(() =>
+  import('./pages/AcademiaPage').then((m) => ({ default: m.AcademiaPage }))
+);
+const PlaygroundPage = lazy(() =>
+  import('./pages/PlaygroundPage').then((m) => ({ default: m.PlaygroundPage }))
+);
+const ConquistasPage = lazy(() =>
+  import('./pages/ConquistasPage').then((m) => ({ default: m.ConquistasPage }))
+);
+const SobrePage = lazy(() => import('./pages/SobrePage').then((m) => ({ default: m.SobrePage })));
+
+const PageLoaderFallback: React.FC = () => (
+  <div className="flex-1 flex items-center justify-center p-12 text-xs text-slate-400">
+    Carregando módulo...
+  </div>
+);
 
 function AppContent() {
-  const { activeTab, userAccess, setIsPrivacyOpen, setIsCookieModalOpen } = useDualDev();
+  const { activeTab, userAccess, isPrivacyOpen, setIsPrivacyOpen, setIsCookieModalOpen } = useDualDev();
 
   useEffect(() => {
     document.documentElement.classList.add('dark');
@@ -48,7 +65,7 @@ function AppContent() {
       {!userAccess ? (
         <AccessGatePage />
       ) : (
-        <>
+        <Suspense fallback={<PageLoaderFallback />}>
           <Navbar />
           <main className="relative z-10 flex-1 flex flex-col">
             {renderActiveTab()}
@@ -74,12 +91,18 @@ function AppContent() {
               </div>
             </div>
           </footer>
-        </>
+        </Suspense>
       )}
 
-      <PrivacyPolicyModal />
+      {isPrivacyOpen && (
+        <Suspense fallback={null}>
+          <PrivacyPolicyModal />
+        </Suspense>
+      )}
       <CookieConsent />
-      <TelemetryWidget />
+      <Suspense fallback={null}>
+        <TelemetryWidget />
+      </Suspense>
     </div>
   );
 }

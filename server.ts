@@ -254,6 +254,26 @@ async function startServer() {
 
   app.use(express.json({ limit: '100kb' }));
 
+  const allowedOrigins = (process.env.ALLOWED_ORIGIN || '')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
+  app.use('/api', (req: Request, res: Response, next) => {
+    const requestOrigin = req.headers.origin?.replace(/\/+$/, '');
+    if (requestOrigin && allowedOrigins.includes(requestOrigin)) {
+      res.setHeader('Access-Control-Allow-Origin', requestOrigin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+    }
+    if (req.method === 'OPTIONS') {
+      res.sendStatus(204);
+      return;
+    }
+    next();
+  });
+
   app.get('/api/ai/status', (_req: Request, res: Response) => {
     const configured = Boolean(getNvidiaApiKey());
     res.json({

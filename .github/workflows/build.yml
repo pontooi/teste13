@@ -36,6 +36,8 @@ jobs:
         run: npm run lint
 
       - name: Build de Produção
+        env:
+          VITE_AI_API_URL: ${{ vars.VITE_AI_API_URL }}
         run: npm run build
 
       - name: Configurar GitHub Pages

@@ -1,9 +1,16 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import { TrackId, Lesson, Mission, Achievement, ActiveTab, UserAccessProfile, DualDevAccountBackup, CookiePreferences } from '../types';
-import { allLessons, getLessonsByTrack } from '../data/lessons';
 import { initialMissions } from '../data/missions';
 import { initialAchievements } from '../data/achievements';
 import { lerConsentimentoCookies, salvarConsentimentoCookies } from '../utils/telemetry';
+
+let cachedLessonsModule: typeof import('../data/lessons') | null = null;
+async function loadLessonsModule() {
+  if (!cachedLessonsModule) {
+    cachedLessonsModule = await import('../data/lessons');
+  }
+  return cachedLessonsModule;
+}
 
 export type ThemeMode = 'dark';
 
@@ -38,7 +45,7 @@ interface DualDevContextType {
   setCurrentTrackId: (id: TrackId) => void;
   currentLessonId: string;
   setCurrentLessonId: (id: string) => void;
-  currentLesson: Lesson;
+  currentLesson: Lesson | null;
   userXp: number;
   userLevel: number;
   streak: number;
@@ -165,6 +172,21 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [achievements, setAchievements] = useState<Achievement[]>(() =>
     getSafeItem<Achievement[]>('dualdev_achievements', initialAchievements)
   );
+  const [lessonsCatalog, setLessonsCatalog] = useState<Lesson[]>(
+    () => cachedLessonsModule?.allLessons ?? []
+  );
+
+  // Carrega o catálogo completo de 100 lições apenas quando o usuário entra na plataforma
+  useEffect(() => {
+    if (!userAccess || lessonsCatalog.length > 0) return;
+    let mounted = true;
+    loadLessonsModule().then((mod) => {
+      if (mounted) setLessonsCatalog(mod.allLessons);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, [userAccess, lessonsCatalog.length]);
 
   // Inicialização do tema escuro no DOM e reset forçado para git release limpo
   useEffect(() => {
@@ -208,21 +230,23 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   // Lição ativa memoizada
   const currentLesson = useMemo(() => {
+    if (lessonsCatalog.length === 0) return null;
     return (
-      allLessons.find((l) => l.id === currentLessonId) ||
-      getLessonsByTrack(currentTrackId)[0] ||
-      allLessons[0]
+      lessonsCatalog.find((l) => l.id === currentLessonId) ||
+      lessonsCatalog.find((l) => l.trackId === currentTrackId) ||
+      lessonsCatalog[0] ||
+      null
     );
-  }, [currentLessonId, currentTrackId]);
+  }, [lessonsCatalog, currentLessonId, currentTrackId]);
 
   // Seletores derivados
   const trackProgress = useMemo(() => {
-    const trackLessons = getLessonsByTrack(currentTrackId);
+    const trackLessons = lessonsCatalog.filter((l) => l.trackId === currentTrackId);
     const completed = trackLessons.filter((l) => completedLessonIds.includes(l.id)).length;
     const total = trackLessons.length;
     const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
     return { completed, total, percent };
-  }, [currentTrackId, completedLessonIds]);
+  }, [lessonsCatalog, currentTrackId, completedLessonIds]);
 
   const levelProgress = useMemo(() => {
     const floor = (userLevel - 1) * 150;
@@ -259,43 +283,45 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setAchievements(initialAchievements);
   }, []);
 
-  const completeLesson = useCallback((lessonId: string) => {
-    const target = allLessons.find((l) => l.id === lessonId);
-    if (!target) return;
+  const completeLesson = useCallback(
+    (lessonId: string) => {
+      const target = lessonsCatalog.find((l) => l.id === lessonId);
+      if (!target) return;
 
-    setCompletedLessonIds((prev) => {
-      if (prev.includes(lessonId)) return prev;
+      setCompletedLessonIds((prev) => {
+        if (prev.includes(lessonId)) return prev;
 
-      setUserXp((xp) => xp + target.xp);
+        setUserXp((xp) => xp + target.xp);
 
-      setMissions((curMissions) =>
-        curMissions.map((m) => {
-          if (m.type === 'complete_lesson' || m.id === 'm-class-main') {
-            const nextProgress = m.progress + 1;
-            const completed = nextProgress >= m.target;
-            if (completed && !m.completed) setUserXp((xp) => xp + m.xpReward);
-            return { ...m, progress: nextProgress, completed };
-          }
-          return m;
-        })
-      );
+        setMissions((curMissions) =>
+          curMissions.map((m) => {
+            if (m.type === 'complete_lesson' || m.id === 'm-class-main') {
+              const nextProgress = m.progress + 1;
+              const completed = nextProgress >= m.target;
+              if (completed && !m.completed) setUserXp((xp) => xp + m.xpReward);
+              return { ...m, progress: nextProgress, completed };
+            }
+            return m;
+          })
+        );
 
-      setAchievements((curAchievements) => {
-        const nextCount = prev.length + 1;
-        return curAchievements.map((a) => {
-          if (a.id === 'ach-first-step' && !a.unlockedAt) {
-            return { ...a, unlockedAt: new Date().toISOString() };
-          }
-          if (a.id === 'ach-java-main' && lessonId === 'java-class-main' && !a.unlockedAt) {
-            return { ...a, unlockedAt: new Date().toISOString() };
-          }
-          return a;
+        setAchievements((curAchievements) => {
+          return curAchievements.map((a) => {
+            if (a.id === 'ach-first-step' && !a.unlockedAt) {
+              return { ...a, unlockedAt: new Date().toISOString() };
+            }
+            if (a.id === 'ach-java-main' && lessonId === 'java-class-main' && !a.unlockedAt) {
+              return { ...a, unlockedAt: new Date().toISOString() };
+            }
+            return a;
+          });
         });
-      });
 
-      return [...prev, lessonId];
-    });
-  }, []);
+        return [...prev, lessonId];
+      });
+    },
+    [lessonsCatalog]
+  );
 
   const recordCodeExecution = useCallback((_trackId: TrackId) => {
     setMissions((prev) =>
@@ -312,20 +338,20 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, []);
 
   const nextLesson = useCallback(() => {
-    const trackLessons = getLessonsByTrack(currentTrackId);
+    const trackLessons = lessonsCatalog.filter((l) => l.trackId === currentTrackId);
     const idx = trackLessons.findIndex((l) => l.id === currentLessonId);
     if (idx >= 0 && idx < trackLessons.length - 1) {
       setCurrentLessonId(trackLessons[idx + 1].id);
     }
-  }, [currentTrackId, currentLessonId]);
+  }, [lessonsCatalog, currentTrackId, currentLessonId]);
 
   const prevLesson = useCallback(() => {
-    const trackLessons = getLessonsByTrack(currentTrackId);
+    const trackLessons = lessonsCatalog.filter((l) => l.trackId === currentTrackId);
     const idx = trackLessons.findIndex((l) => l.id === currentLessonId);
     if (idx > 0) {
       setCurrentLessonId(trackLessons[idx - 1].id);
     }
-  }, [currentTrackId, currentLessonId]);
+  }, [lessonsCatalog, currentTrackId, currentLessonId]);
 
   const grantAccess = useCallback((profile: UserAccessProfile) => {
     try {
@@ -344,11 +370,17 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
     if (targetTrack) {
       setCurrentTrackId(targetTrack);
-      const trackLessons = getLessonsByTrack(targetTrack);
-      if (trackLessons.length > 0) {
-        setCurrentLessonId(trackLessons[0].id);
-      }
     }
+
+    loadLessonsModule().then((mod) => {
+      setLessonsCatalog(mod.allLessons);
+      if (targetTrack) {
+        const trackLessons = mod.getLessonsByTrack(targetTrack);
+        if (trackLessons.length > 0) {
+          setCurrentLessonId(trackLessons[0].id);
+        }
+      }
+    });
 
     setActiveTab('inicio');
   }, []);

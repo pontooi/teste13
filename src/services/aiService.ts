@@ -40,9 +40,17 @@ export interface AiModelsResponse {
   models: AiModelOption[];
 }
 
+function getAiApiBase(): string {
+  const raw = (import.meta.env.VITE_AI_API_URL || '').trim().replace(/\/+$/, '');
+  if (!raw) return '';
+  if (/^https?:\/\//i.test(raw)) return raw;
+  return '';
+}
+
 export async function fetchAiModels(): Promise<AiModelsResponse> {
+  const apiBase = getAiApiBase();
   try {
-    const response = await fetch('/api/ai/models', {
+    const response = await fetch(`${apiBase}/api/ai/models`, {
       headers: { Accept: 'application/json' },
     });
 
@@ -86,7 +94,8 @@ export async function sendAiChat(params: {
   messages: Array<{ role: 'user' | 'assistant'; content: string }>;
   context: AiCodeContext;
 }): Promise<{ reply: string; model: string }> {
-  const response = await fetch('/api/ai/chat', {
+  const apiBase = getAiApiBase();
+  const response = await fetch(`${apiBase}/api/ai/chat`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -98,7 +107,7 @@ export async function sendAiChat(params: {
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('application/json')) {
     throw new Error(
-      'O servidor de IA (/api/ai/chat) não está ativo neste ambiente estático. Execute o projeto via servidor Node/Express.'
+      'O GitHub Pages é estático e não executa o servidor Node (server.ts). Publique o servidor Node (Render/Railway) com NVIDIA_API_KEY e configure VITE_AI_API_URL nas variáveis do GitHub.'
     );
   }
 

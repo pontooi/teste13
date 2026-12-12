@@ -382,12 +382,12 @@ export const AiAssistantPanel: React.FC<AiAssistantPanelProps> = ({
           <div className="space-y-1 text-slate-200">
             <p className="font-semibold text-[#ffbe82]">
               {unavailableBackend
-                ? 'Servidor de IA não detectado neste endereço'
+                ? 'Servidor Node de IA não conectado no GitHub Pages'
                 : 'Chave NVIDIA_API_KEY não configurada no servidor'}
             </p>
             <p className="text-[10px] text-slate-300 leading-relaxed">
               {unavailableBackend
-                ? 'O assistente requer o servidor Node/Express ativo (/api/ai/chat). Em hospedagens estáticas como GitHub Pages apenas a IDE local funciona.'
+                ? 'O GitHub Pages hospeda apenas arquivos estáticos e não executa o server.ts. Para ativar a IA neste link, publique o servidor Node (ex: Render ou Railway) com NVIDIA_API_KEY + ALLOWED_ORIGIN e defina VITE_AI_API_URL nas Variables do repositório GitHub.'
                 : 'Por segurança, defina a variável de ambiente NVIDIA_API_KEY nas configurações de Secrets do servidor (ou no arquivo .env local) e reinicie o servidor.'}
             </p>
           </div>

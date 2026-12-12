@@ -1,5 +1,5 @@
-import React from 'react';
-import { Film, MessageSquareHeart, ExternalLink } from 'lucide-react';
+import React, { useState } from 'react';
+import { Film, MessageSquareHeart, ExternalLink, Play, ClipboardCheck, ShieldCheck } from 'lucide-react';
 
 const CANVA_VIDEO_EMBED_URL =
   'https://www.canva.com/design/DAHcmRDCCQ8/mkorFN4XE2D1ETqIdiGZhA/watch?embed';
@@ -11,6 +11,9 @@ const GOOGLE_FORM_EMBED_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLScyMBoDSMozefo09EMfMlyODq6RLY6yg5SYLzHVVA8XOhFPpQ/viewform?embedded=true';
 
 export const VideoFeedbackSection: React.FC = () => {
+  const [loadVideo, setLoadVideo] = useState(false);
+  const [loadForm, setLoadForm] = useState(false);
+
   return (
     <section
       id="video-avaliacao"
@@ -33,7 +36,7 @@ export const VideoFeedbackSection: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Coluna do Vídeo (Canva) */}
+        {/* Coluna do Vídeo (Canva) com carregamento sob demanda */}
         <div className="lg:col-span-6 aero-card p-4 sm:p-5 bg-[#0f172a] border border-slate-800 flex flex-col justify-between space-y-3">
           <div className="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
             <div className="flex items-center gap-2 text-xs font-bold text-white">
@@ -52,14 +55,35 @@ export const VideoFeedbackSection: React.FC = () => {
           </div>
 
           <div className="relative w-full aspect-video rounded-xl overflow-hidden border border-slate-800 bg-[#070c14] shadow-md">
-            <iframe
-              src={CANVA_VIDEO_EMBED_URL}
-              title="Vídeo de apresentação do DualDev Academy"
-              className="absolute inset-0 w-full h-full border-0"
-              allow="fullscreen"
-              allowFullScreen
-              loading="lazy"
-            />
+            {loadVideo ? (
+              <iframe
+                src={CANVA_VIDEO_EMBED_URL}
+                title="Vídeo de apresentação do DualDev Academy"
+                className="absolute inset-0 w-full h-full border-0"
+                allow="fullscreen"
+                allowFullScreen
+              />
+            ) : (
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#0e1726] via-[#0a1220] to-[#070c14]">
+                <div className="h-14 w-14 rounded-2xl bg-[#ffbe82]/15 border border-[#ffbe82]/40 flex items-center justify-center text-[#ffbe82] mb-3 shadow-lg">
+                  <Play className="h-6 w-6 fill-[#ffbe82] ml-0.5" />
+                </div>
+                <h3 className="text-sm font-bold text-white mb-1">
+                  Apresentação DualDev Academy
+                </h3>
+                <p className="text-[11px] text-slate-400 max-w-xs mb-4 leading-relaxed">
+                  Carregado sob demanda para manter a página ultrarrápida e livre de cookies de terceiros até você clicar.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setLoadVideo(true)}
+                  className="aero-btn-primary px-4 py-2 text-xs shadow-md"
+                >
+                  <Play className="h-3.5 w-3.5 mr-1.5 fill-slate-950" />
+                  <span>Carregar e Assistir Vídeo</span>
+                </button>
+              </div>
+            )}
           </div>
 
           <p className="text-[11px] text-slate-400 leading-relaxed">
@@ -67,7 +91,7 @@ export const VideoFeedbackSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Coluna do Formulário Google Forms */}
+        {/* Coluna do Formulário Google Forms com carregamento sob demanda */}
         <div className="lg:col-span-6 aero-card p-4 sm:p-5 bg-[#0f172a] border border-[#6fb7db]/30 flex flex-col space-y-3">
           <div className="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
             <div className="flex items-center gap-2 text-xs font-bold text-white">
@@ -85,20 +109,53 @@ export const VideoFeedbackSection: React.FC = () => {
             </a>
           </div>
 
-          <div className="w-full rounded-xl overflow-hidden border border-slate-800 bg-white">
-            <iframe
-              src={GOOGLE_FORM_EMBED_URL}
-              title="Formulário de Avaliação do Vídeo DualDev"
-              width="640"
-              height="421"
-              frameBorder={0}
-              marginHeight={0}
-              marginWidth={0}
-              className="w-full h-[421px] block border-0"
-              loading="lazy"
-            >
-              Carregando…
-            </iframe>
+          <div className="w-full h-[421px] rounded-xl overflow-hidden border border-slate-800 bg-[#070c14]">
+            {loadForm ? (
+              <iframe
+                src={GOOGLE_FORM_EMBED_URL}
+                title="Formulário de Avaliação do Vídeo DualDev"
+                width="640"
+                height="421"
+                className="w-full h-[421px] block border-0 bg-white"
+              >
+                Carregando…
+              </iframe>
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#0e1726] via-[#0a1220] to-[#070c14]">
+                <div className="h-14 w-14 rounded-2xl bg-[#6fb7db]/15 border border-[#6fb7db]/40 flex items-center justify-center text-[#9FD6F2] mb-3 shadow-lg">
+                  <ClipboardCheck className="h-6 w-6" />
+                </div>
+                <h3 className="text-sm font-bold text-white mb-1">
+                  Pesquisa Rápida de Avaliação
+                </h3>
+                <p className="text-[11px] text-slate-400 max-w-xs mb-4 leading-relaxed">
+                  Após assistir ao vídeo, clique abaixo para abrir o Google Forms incorporado diretamente aqui ou abra em uma nova guia.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setLoadForm(true)}
+                    className="aero-btn-primary px-4 py-2 text-xs shadow-md"
+                  >
+                    <MessageSquareHeart className="h-3.5 w-3.5 mr-1.5" />
+                    <span>Carregar Formulário</span>
+                  </button>
+                  <a
+                    href={GOOGLE_FORM_EMBED_URL.replace('?embedded=true', '')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="aero-btn-glass px-3.5 py-2 text-xs"
+                  >
+                    <span>Abrir no Google Forms</span>
+                    <ExternalLink className="h-3 w-3 ml-1.5" />
+                  </a>
+                </div>
+                <div className="mt-4 inline-flex items-center gap-1.5 text-[10px] text-slate-400">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#86efac]" />
+                  <span>Sem cookies externos até o carregamento</span>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
