@@ -1,0 +1,9 @@
+# DualDev Academy
+
+> Plataforma educacional interativa e gratuita para aprender Java, Python, JavaScript, HTML5 e CSS3 diretamente no navegador, com 100 exercícios práticos, Playground ao vivo e assistente de código.
+
+## Recursos e Links
+
+- [DualDev Academy (Site Principal)](https://dualdev-academy.onrender.com/): Acesso à plataforma interativa com trilhas, editor e visualizador web ao vivo.
+- [GitHub Pages](https://pontooi.github.io/teste13/): Espelho estático publicado via GitHub Actions.
+- [Repositório do Projeto](https://github.com/pontooi/teste13): Código-fonte, documentação e instruções de implantação.

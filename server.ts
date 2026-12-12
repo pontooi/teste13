@@ -446,14 +446,33 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve('dist');
+    const assetsDir = path.join(distDir, 'assets');
     const indexHtmlPath = path.join(distDir, 'index.html');
-    app.use(express.static(distDir));
+
+    if (fs.existsSync(assetsDir)) {
+      app.use(
+        '/assets',
+        express.static(assetsDir, {
+          maxAge: '1y',
+          immutable: true,
+        })
+      );
+    }
+
+    app.use(express.static(distDir, { index: false }));
+
     app.get('*', (req: Request, res: Response, next) => {
       if (req.path.startsWith('/api/')) {
         next();
         return;
       }
+      // Não devolve index.html para arquivos ausentes (.txt, .json, .xml, /.well-known/*, etc.)
+      if (req.path.startsWith('/.well-known/') || /\.[a-zA-Z0-9]{1,8}$/.test(req.path)) {
+        res.status(404).type('text/plain').send('Not Found');
+        return;
+      }
       if (fs.existsSync(indexHtmlPath)) {
+        res.setHeader('Cache-Control', 'no-cache');
         res.sendFile(indexHtmlPath);
         return;
       }
