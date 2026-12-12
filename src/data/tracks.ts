@@ -19,8 +19,8 @@ export const tracks: Track[] = [
   {
     id: 'python',
     name: 'Python',
-    tagline: 'Sintaxe limpa, inteligência artificial e automação',
-    description: 'Domine a linguagem mais requisitada para ciência de dados, IA e scripts rápidos com sintaxe elegante e intuitiva.',
+    tagline: 'Sintaxe limpa, análise de dados e automação',
+    description: 'Domine a linguagem mais requisitada para automação de tarefas, processamento de dados e scripts rápidos com sintaxe elegante e intuitiva.',
     iconName: 'FileCode2',
     badgeColor: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
     accentColor: 'from-blue-500 to-cyan-600',

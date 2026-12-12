@@ -3,30 +3,29 @@ import { Lesson } from '../../types';
 export const javaLessons: Lesson[] = [
   {
     id: 'java-intro',
-    title: 'Introdução e Primeiro Programa',
+    title: '1. Introdução e Saída no Console',
     trackId: 'java',
     category: 'Fundamentos',
-    description: 'Conheça o Java, entenda o System.out.println e execute seu primeiro código.',
+    description: 'Execute seu primeiro código em Java utilizando System.out.println.',
     difficulty: 'Iniciante',
     xp: 50,
     estimatedMinutes: 5,
-    theory: `### Bem-vindo ao Java no DualDev!
+    theory: `### Bem-vindo ao Java Moderno!
 
-Java é uma linguagem de programação compilada, orientada a objetos e fortemente tipada.
-Para exibir mensagens no terminal (saída padrão), utilizamos:
+Java é uma linguagem orientada a objetos, fortemente tipada e com alta performance corporativa.
+Para imprimir dados na saída padrão do console, utilizamos:
 
 \`\`\`java
-System.out.println("Sua mensagem aqui");
+System.out.println("Texto a ser exibido");
 \`\`\`
 
-- \`System\` é uma classe interna que fornece acesso a recursos do sistema.
-- \`out\` é a saída padrão do console.
-- \`println\` imprime o texto e pula para a próxima linha.
-- Toda instrução em Java deve ser finalizada com ponto e vírgula (\`;\`).`,
+- \`System\`: Classe essencial com utilitários de sistema.
+- \`out\`: Objeto de fluxo de saída padrão.
+- \`println\`: Imprime a mensagem e salta para a próxima linha.
+- Toda linha de instrução deve terminar com ponto e vírgula (\`;\`).`,
     initialCode: `public class Main {
     public static void main(String[] args) {
-        // TODO: Escreva sua primeira linha de código em Java!
-        // Use System.out.println para imprimir exatamente: "Olá, DualDev!"
+        // Imprima exatamente: Olá, DualDev!
         
     }
 }`,
@@ -35,579 +34,963 @@ System.out.println("Sua mensagem aqui");
         System.out.println("Olá, DualDev!");
     }
 }`,
-    instructions: 'Execute o programa com o botão "Executar" e veja a saída no console. Certifique-se de que a mensagem "Olá, DualDev!" seja exibida.',
-    hints: [
-      'Use System.out.println("Olá, DualDev!");',
-      'Não se esqueça do ponto e vírgula no final da linha.',
-    ],
+    instructions: 'Complete o método main para exibir exatamente a mensagem "Olá, DualDev!" no console.',
+    hints: ['Use System.out.println("Olá, DualDev!");', 'Lembre-se de colocar ponto e vírgula no final.'],
     testCases: [
       {
-        id: 't1',
-        description: 'Deve imprimir "Olá, DualDev!" na saída',
-        validator: (code, output) => {
-          const passed = output.includes('Olá, DualDev!');
-          return {
-            passed,
-            message: passed
-              ? 'Mensagem impressa com sucesso!'
-              : 'Não foi encontrada a mensagem "Olá, DualDev!" na saída do console.',
-          };
+        id: 't-intro',
+        description: 'Imprimir a mensagem "Olá, DualDev!"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Olá, DualDev!');
+          return { passed: ok, message: ok ? 'Mensagem exibida com perfeição!' : 'Saída esperada: "Olá, DualDev!"' };
         },
       },
     ],
   },
-
   {
     id: 'java-class-main',
-    title: 'Classe e main',
+    title: '2. Estrutura de Classe e Método main',
     trackId: 'java',
-    category: 'Estrutura da Linguagem',
-    description: 'Aprenda a anatomia da classe Java e por que todo programa começa pelo método main.',
+    category: 'Estrutura Básica',
+    description: 'Compreenda a anatomia da classe Java e seu ponto de entrada.',
     difficulty: 'Iniciante',
-    xp: 75,
-    estimatedMinutes: 8,
-    theory: `### A Estrutura Básica: Classe e Método main
+    xp: 50,
+    estimatedMinutes: 6,
+    theory: `### A Estrutura de um Programa Java
 
-Em Java, **todo código executável deve estar contido dentro de uma classe**. 
+Todo código em Java vive dentro de uma classe. O ponto de entrada da aplicação é o método:
 
 \`\`\`java
 public class Main {
     public static void main(String[] args) {
-        // Ponto de entrada do programa!
+        // Código executado primeiro
     }
 }
 \`\`\`
 
-#### Desvendando a assinatura do método \`main\`:
-1. **\`public\`**: Modificador de acesso que permite que a máquina virtual (JVM) acesse o método de fora da classe.
-2. **\`static\`**: Permite que o método seja executado diretamente pela classe, sem precisar instanciar um objeto primeiro (\`new Main()\`).
-3. **\`void\`**: Tipo de retorno que indica que o método não retorna nenhum valor após ser executado.
-4. **\`main\`**: Nome reservado que a JVM procura como ponto de partida da aplicação.
-5. **\`String[] args\`**: Vetor de argumentos de linha de comando que podem ser passados para o programa.
-
-#### Regras fundamentais:
-- O nome da classe deve começar com letra maiúscula (convenção PascalCase, ex: \`Calculadora\`, \`Main\`, \`Usuario\`).
-- As chaves \`{ }\` delimitam o corpo da classe e do método.`,
-    initialCode: `public class Main {
-    // TODO: Declare o método principal 'main' com a assinatura:
-    // public static void main(String[] args)
-    //
-    // E execute as seguintes instruções:
-    // 1. Imprima a mensagem exata: "Executando método main no DualDev!"
-    // 2. Declare a variável: int versao = 21;
-    // 3. Imprima: "Java Versao: " + versao
-    
-}`,
-    solutionCode: `public class Main {
-    public static void main(String[] args) {
-        System.out.println("Executando método main no DualDev!");
-        int versao = 21;
-        System.out.println("Java Versao: " + versao);
-    }
-}`,
-    instructions: 'Certifique-se de que a classe Main possua o método `public static void main(String[] args)`, que imprima "Executando método main no DualDev!" e em seguida imprima "Java Versao: 21".',
-    hints: [
-      'A assinatura exata do método deve ser: public static void main(String[] args)',
-      'Concatene strings usando o operador + : "Java Versao: " + versao',
-      'Finalize cada declaração com ponto e vírgula (;).',
-    ],
-    testCases: [
-      {
-        id: 't-main-method',
-        description: 'O código deve conter o método `public static void main`',
-        validator: (code) => {
-          const hasMain = /static\s+void\s+main\s*\(\s*String\s*\[\s*\]\s*[a-zA-Z0-9_]+\s*\)/.test(code);
-          return {
-            passed: hasMain,
-            message: hasMain
-              ? 'Assinatura do método main identificada corretamente.'
-              : 'O método main com "public static void main(String[] args)" não foi encontrado no código.',
-          };
-        },
-      },
-      {
-        id: 't-main-output',
-        description: 'Deve imprimir "Executando método main no DualDev!"',
-        validator: (code, output) => {
-          const passed = output.includes('Executando método main no DualDev!');
-          return {
-            passed,
-            message: passed
-              ? 'Mensagem do método main exibida com sucesso.'
-              : 'A saída deve conter exatamente: "Executando método main no DualDev!"',
-          };
-        },
-      },
-      {
-        id: 't-main-versao',
-        description: 'Deve imprimir a versão Java: "Java Versao: 21"',
-        validator: (code, output) => {
-          const passed = output.includes('Java Versao: 21');
-          return {
-            passed,
-            message: passed
-              ? 'Versão impressa corretamente!'
-              : 'A saída deve conter: "Java Versao: 21"',
-          };
-        },
-      },
-    ],
-  },
-
-  {
-    id: 'java-methods-params',
-    title: 'Métodos e parâmetros',
-    trackId: 'java',
-    category: 'Estrutura da Linguagem',
-    description: 'Crie métodos reutilizáveis com parâmetros tipados e valores de retorno em Java.',
-    difficulty: 'Iniciante',
-    xp: 85,
-    estimatedMinutes: 10,
-    theory: `### Métodos e Parâmetros em Java
-
-Um **método** é um bloco de instruções que executa uma tarefa específica e pode ser invocado múltiplas vezes.
-
-\`\`\`java
-public class Matematica {
-    // Método que recebe dois inteiros e retorna a soma deles
-    public static int somar(int a, int b) {
-        return a + b;
-    }
-
-    // Método 'void' que apenas realiza uma ação e não retorna valor
-    public static void saudar(String nome) {
-        System.out.println("Olá, " + nome + "!");
-    }
-
-    public static void main(String[] args) {
-        int resultado = somar(10, 20);
-        System.out.println("Resultado: " + resultado); // 30
-        saudar("Dev");
-    }
-}
-\`\`\`
-
-#### Componentes de um método:
-1. **Modificadores**: \`public static\` (pode ser chamado diretamente pela classe).
-2. **Tipo de Retorno**: O tipo de dado que a instrução \`return\` devolve (\`int\`, \`double\`, \`String\`, \`boolean\` ou \`void\` se nada for retornado).
-3. **Nome do Método**: Deve começar com letra minúscula (convenção camelCase: \`calcularMedia\`, \`verificarPar\`).
-4. **Lista de Parâmetros**: Variáveis delimitadas por parênteses com seus respectivos tipos: \`(double n1, double n2)\`.
-5. **Palavra-chave \`return\`**: Devolve o valor e encerra imediatamente a execução do método.`,
-    initialCode: `public class Main {
-    // TODO 1: Crie o método 'somar' que recebe (int a, int b) e retorna a soma (int)
-
-    // TODO 2: Crie o método 'calcularMedia' que recebe (double nota1, double nota2) e retorna a média (double)
-
-    // TODO 3: Crie o método void 'exibirStatus' que recebe (String nome, double media) e imprime:
-    // "Aluno: " + nome + " | Media: " + media
-
-    public static void main(String[] args) {
-        // TODO 4: Chame somar(15, 25) e imprima "Soma: " + total
-        // Em seguida, calcule a média de 8.0 e 9.0 e chame exibirStatus("Carlos", mediaFinal)
-        
-    }
-}`,
-    solutionCode: `public class Main {
-    public static int somar(int a, int b) {
-        return a + b;
-    }
-
-    public static double calcularMedia(double nota1, double nota2) {
-        return (nota1 + nota2) / 2.0;
-    }
-
-    public static void exibirStatus(String nome, double media) {
-        System.out.println("Aluno: " + nome + " | Media: " + media);
-    }
-
-    public static void main(String[] args) {
-        int total = somar(15, 25);
-        System.out.println("Soma: " + total);
-
-        double mediaFinal = calcularMedia(8.0, 9.0);
-        exibirStatus("Carlos", mediaFinal);
-    }
-}`,
-    instructions: 'Implemente os métodos `somar` e `calcularMedia` com retorno adequado, além do método `exibirStatus`. Execute no main e garanta que "Soma: 40" e "Aluno: Carlos | Media: 8.5" sejam exibidos.',
-    hints: [
-      'A média é dada por (nota1 + nota2) / 2.0',
-      'Para exibir o status, use System.out.println("Aluno: " + nome + " | Media: " + media);',
-      'Chame os métodos criados dentro do método main passando os valores solicitados.',
-    ],
-    testCases: [
-      {
-        id: 't-somar-output',
-        description: 'Deve calcular e imprimir a soma: "Soma: 40"',
-        validator: (code, output) => {
-          const passed = output.includes('Soma: 40');
-          return {
-            passed,
-            message: passed
-              ? 'Cálculo de soma executado com sucesso!'
-              : 'Esperado encontrar "Soma: 40" no console.',
-          };
-        },
-      },
-      {
-        id: 't-media-output',
-        description: 'Deve exibir o status com a média: "Aluno: Carlos | Media: 8.5"',
-        validator: (code, output) => {
-          const passed = output.includes('Aluno: Carlos | Media: 8.5');
-          return {
-            passed,
-            message: passed
-              ? 'Status do aluno e média calculados com perfeição!'
-              : 'Esperado encontrar "Aluno: Carlos | Media: 8.5" no console.',
-          };
-        },
-      },
-      {
-        id: 't-methods-present',
-        description: 'Deve conter a definição dos métodos estáticos no código',
-        validator: (code) => {
-          const hasSomar = /static\s+int\s+somar/.test(code);
-          const hasMedia = /static\s+double\s+calcularMedia/.test(code);
-          const passed = hasSomar && hasMedia;
-          return {
-            passed,
-            message: passed
-              ? 'Declarações dos métodos identificadas corretamente.'
-              : 'Verifique se os métodos "public static int somar" e "public static double calcularMedia" estão declarados.',
-          };
-        },
-      },
-    ],
-  },
-
-  {
-    id: 'java-arrays-strings',
-    title: 'Arrays e Strings',
-    trackId: 'java',
-    category: 'Estruturas de Dados',
-    description: 'Manipule vetores unidimensionais e métodos nativos de String em Java.',
-    difficulty: 'Intermediário',
-    xp: 95,
-    estimatedMinutes: 12,
-    theory: `### Vetores (Arrays) e Strings em Java
-
-Arrays e Strings são as duas estruturas de manipulação de dados mais utilizadas no dia a dia com Java.
-
-#### 1. Arrays (Vetores)
-Um array é uma coleção de tamanho fixo com elementos do mesmo tipo.
-
-\`\`\`java
-// Declaração e inicialização direta:
-int[] numeros = {10, 20, 30, 40, 50};
-
-// Acesso por índice (o primeiro índice sempre é 0):
-System.out.println(numeros[0]); // 10
-
-// Tamanho do array:
-System.out.println("Tamanho: " + numeros.length); // 5
-
-// Percorrendo com for tradicional:
-for (int i = 0; i < numeros.length; i++) {
-    System.out.println("Item " + i + ": " + numeros[i]);
-}
-
-// Percorrendo com for-each:
-for (int num : numeros) {
-    System.out.println("Valor: " + num);
-}
-\`\`\`
-
-#### 2. Strings
-Em Java, \`String\` é uma classe (objeto). Métodos principais:
-- \`texto.length()\` - Retorna a quantidade de caracteres.
-- \`texto.toUpperCase()\` - Retorna em maiúsculas.
-- \`texto.toLowerCase()\` - Retorna em minúsculas.
-- \`texto.charAt(0)\` - Retorna o caractere na posição informada.
-- \`texto.equals("outro")\` - Compara o conteúdo (nunca use \`==\` para comparar conteúdo de Strings em Java!).`,
+- \`public\`: O método é acessível de qualquer lugar.
+- \`static\`: Não requer instanciar um objeto para ser chamado.
+- \`void\`: Não retorna valor.
+- \`String[] args\`: Vetor de argumentos de linha de comando.`,
     initialCode: `public class Main {
     public static void main(String[] args) {
-        // TODO 1: Crie um array String[] linguagens contendo: "Java", "Python", "JavaScript"
-        
-        // TODO 2: Imprima o tamanho do vetor: "Total de linguagens: " + linguagens.length
-        
-        // TODO 3: Percorra o array com um for e imprima cada linguagem em maiúsculas (.toUpperCase())
-        // Formato esperado: "Linguagem: " + linguagens[i].toUpperCase()
-        
-        // TODO 4: Crie o array int[] notas = {8, 9, 7};, calcule a soma dos itens e imprima:
-        // "Soma das notas: " + soma
-        
+        System.out.println("Java Academy");
+        System.out.println("Versão: 21");
     }
 }`,
     solutionCode: `public class Main {
     public static void main(String[] args) {
-        String[] linguagens = {"Java", "Python", "JavaScript"};
-        System.out.println("Total de linguagens: " + linguagens.length);
-
-        for (int i = 0; i < linguagens.length; i++) {
-            System.out.println("Linguagem: " + linguagens[i].toUpperCase());
-        }
-
-        int[] notas = {8, 9, 7};
-        int soma = 0;
-        for (int i = 0; i < notas.length; i++) {
-            soma += notas[i];
-        }
-        System.out.println("Soma das notas: " + soma);
+        System.out.println("Java Academy");
+        System.out.println("Versão: 21");
     }
 }`,
-    instructions: 'Manipule o array de linguagens exibindo o total de itens, percorra o array imprimindo cada item em letras maiúsculas e calcule a soma do array de notas.',
-    hints: [
-      'Use linguagens.length para obter o tamanho do array.',
-      'Para converter uma String para maiúsculo utilize o método .toUpperCase()',
-      'Use um laço for com variável acumuladora "soma += notas[i]" para somar as notas.',
-    ],
+    instructions: 'Mantenha a classe Main e execute o programa exibindo as duas linhas.',
+    hints: ['Clique em Executar ou Verificar para testar.'],
     testCases: [
       {
-        id: 't-array-len',
-        description: 'Deve exibir o tamanho do array: "Total de linguagens: 3"',
-        validator: (code, output) => {
-          const passed = output.includes('Total de linguagens: 3');
-          return {
-            passed,
-            message: passed
-              ? 'Tamanho do array impresso corretamente.'
-              : 'Esperado: "Total de linguagens: 3"',
-          };
-        },
-      },
-      {
-        id: 't-strings-upper',
-        description: 'Deve imprimir os itens em maiúsculo (JAVA, PYTHON, JAVASCRIPT)',
-        validator: (code, output) => {
-          const hasJava = output.includes('JAVA');
-          const hasPython = output.includes('PYTHON');
-          const hasJs = output.includes('JAVASCRIPT');
-          const passed = hasJava && hasPython && hasJs;
-          return {
-            passed,
-            message: passed
-              ? 'Strings convertidas para maiúsculas e impressas com sucesso!'
-              : 'Verifique se todas as 3 linguagens estão sendo convertidas com .toUpperCase() e impressas.',
-          };
-        },
-      },
-      {
-        id: 't-array-sum',
-        description: 'Deve calcular e imprimir a soma das notas: "Soma das notas: 24"',
-        validator: (code, output) => {
-          const passed = output.includes('Soma das notas: 24');
-          return {
-            passed,
-            message: passed
-              ? 'Soma do array de notas calculada corretamente (24)!'
-              : 'Esperado: "Soma das notas: 24"',
-          };
+        id: 't-main-1',
+        description: 'Exibir "Java Academy" e "Versão: 21"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Java Academy') && stdout.includes('Versão: 21');
+          return { passed: ok, message: ok ? 'Estrutura válida!' : 'Certifique-se de imprimir ambas as linhas.' };
         },
       },
     ],
   },
-
   {
     id: 'java-variables',
-    title: 'Variáveis e Tipos Primitivos',
+    title: '3. Variáveis e Tipos Primitivos',
     trackId: 'java',
     category: 'Fundamentos',
-    description: 'Entenda como declarar e utilizar int, double, boolean, char e String em Java.',
+    description: 'Armazene dados em variáveis com tipos int, double e boolean.',
     difficulty: 'Iniciante',
-    xp: 60,
-    estimatedMinutes: 7,
-    theory: `### Tipos de Dados em Java
+    xp: 50,
+    estimatedMinutes: 6,
+    theory: `### Tipos Primitivos em Java
 
-Java é estaticamente tipado: você deve declarar o tipo de cada variável antes de usá-la.
+Java exige que você declare o tipo antes do nome da variável:
 
-| Tipo | Descrição | Exemplo |
-|---|---|---|
-| \`int\` | Números inteiros (32-bit) | \`int idade = 25;\` |
-| \`double\` | Ponto flutuante com precisão | \`double preco = 49.90;\` |
-| \`boolean\` | Verdadeiro ou Falso | \`boolean ativo = true;\` |
-| \`char\` | Caractere único entre aspas simples | \`char genero = 'M';\` |
-| \`String\` | Texto (objeto não primitivo) | \`String dev = "Ana";\` |
-
-#### Constantes com \`final\`:
 \`\`\`java
-final double PI = 3.14159; // Não pode ter o valor alterado
+int idade = 25;           // Números inteiros
+double preco = 19.90;     // Números decimais de dupla precisão
+boolean ativo = true;     // Verdadeiro ou falso
+String nome = "Dev";      // Texto (cadeia de caracteres)
 \`\`\``,
     initialCode: `public class Main {
     public static void main(String[] args) {
-        // TODO: Declare as seguintes variáveis tipadas:
-        // 1. String nome = "Dev";
-        // 2. int nivel = 5;
-        // 3. double pontuacao = 98.5;
-        // 4. boolean online = true;
-        //
-        // Em seguida, imprima cada uma no formato:
-        // "Nome: " + nome
-        // "Nível: " + nivel
-        // "Pontuação: " + pontuacao
-        // "Online: " + online
+        int idade = 20;
+        double nota = 9.5;
+        // Imprima: "Idade: " + idade e "Nota: " + nota
         
     }
 }`,
     solutionCode: `public class Main {
     public static void main(String[] args) {
-        String nome = "Dev";
-        int nivel = 5;
-        double pontuacao = 98.5;
-        boolean online = true;
-
-        System.out.println("Nome: " + nome);
-        System.out.println("Nível: " + nivel);
-        System.out.println("Pontuação: " + pontuacao);
-        System.out.println("Online: " + online);
+        int idade = 20;
+        double nota = 9.5;
+        System.out.println("Idade: " + idade);
+        System.out.println("Nota: " + nota);
     }
 }`,
-    instructions: 'Execute o código para ver a declaração e exibição das variáveis primitivas.',
-    hints: ['Verifique cada variável e sua respectiva linha de impressão.'],
+    instructions: 'Imprima "Idade: 20" e "Nota: 9.5" concatenando as variáveis.',
+    hints: ['Use System.out.println("Idade: " + idade);'],
     testCases: [
       {
         id: 't-vars',
-        description: 'Deve imprimir os dados do Dev com nível e pontuação',
-        validator: (code, output) => {
-          const passed = output.includes('Nome: Dev') && output.includes('Nível: 5');
-          return {
-            passed,
-            message: passed ? 'Variáveis impressas com sucesso!' : 'Valores esperados não encontrados na saída.',
-          };
+        description: 'Imprimir Idade e Nota com as variáveis',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Idade: 20') && stdout.includes('Nota: 9.5');
+          return { passed: ok, message: ok ? 'Tipos declarados e impressos corretamente!' : 'Saída deve conter "Idade: 20" e "Nota: 9.5".' };
         },
       },
     ],
   },
-
   {
-    id: 'java-conditionals',
-    title: 'Condicionais (if / else)',
+    id: 'java-operators',
+    title: '4. Operadores Aritméticos',
     trackId: 'java',
-    category: 'Controle de Fluxo',
-    description: 'Tome decisões no fluxo do seu programa Java com estruturas condicionais.',
+    category: 'Fundamentos',
+    description: 'Realize cálculos de soma, subtração, multiplicação e divisão.',
     difficulty: 'Iniciante',
-    xp: 65,
-    estimatedMinutes: 8,
-    theory: `### Estruturas Condicionais: if, else if e else
+    xp: 50,
+    estimatedMinutes: 6,
+    theory: `### Operações Matemáticas
 
-Permite executar blocos de código diferentes dependendo de uma condição booleana.
+- Adição: \`+\`
+- Subtração: \`-\`
+- Multiplicação: \`*\`
+- Divisão: \`/\`
+- Resto (módulo): \`%\`
 
 \`\`\`java
-int idade = 18;
-
-if (idade >= 18) {
-    System.out.println("Maior de idade");
-} else {
-    System.out.println("Menor de idade");
-}
-\`\`\`
-
-#### Operadores de comparação:
-- \`==\` igual a
-- \`!=\` diferente de
-- \`>\` maior que
-- \`>=\` maior ou igual a
-- \`<\` menor que
-- \`<=\` menor ou igual a
-- \`&&\` E lógico (ambas condições verdadeiras)
-- \`||\` OU lógico (pelo menos uma verdadeira)`,
+int a = 15;
+int b = 5;
+int soma = a + b; // 20
+\`\`\``,
     initialCode: `public class Main {
     public static void main(String[] args) {
-        int nota = 85;
-
-        // TODO: Implemente a estrutura condicional if / else if / else:
-        // - Se nota >= 90: imprima "Conceito: Excelente"
-        // - Se nota >= 70: imprima "Conceito: Aprovado"
-        // - Senão: imprima "Conceito: Reprovado"
+        int x = 20;
+        int y = 4;
+        // Calcule e imprima:
+        // "Soma: " + (x + y)
+        // "Multiplicacao: " + (x * y)
         
     }
 }`,
     solutionCode: `public class Main {
     public static void main(String[] args) {
-        int nota = 85;
-        if (nota >= 90) {
-            System.out.println("Conceito: Excelente");
-        } else if (nota >= 70) {
-            System.out.println("Conceito: Aprovado");
-        } else {
-            System.out.println("Conceito: Reprovado");
-        }
+        int x = 20;
+        int y = 4;
+        System.out.println("Soma: " + (x + y));
+        System.out.println("Multiplicacao: " + (x * y));
     }
 }`,
-    instructions: 'Execute o código e confirme a validação da nota e o conceito "Aprovado".',
-    hints: ['Verifique a lógica do if e else if.'],
+    instructions: 'Calcule a soma (24) e a multiplicação (80) e imprima no formato solicitado.',
+    hints: ['Coloque (x + y) entre parênteses para evitar concatenação de texto.'],
     testCases: [
       {
-        id: 't-cond',
-        description: 'Deve imprimir "Conceito: Aprovado" para a nota 85',
-        validator: (code, output) => {
-          const passed = output.includes('Conceito: Aprovado');
-          return {
-            passed,
-            message: passed ? 'Estrutura condicional validada com sucesso!' : 'Esperado: "Conceito: Aprovado"',
-          };
+        id: 't-ops',
+        description: 'Imprimir "Soma: 24" e "Multiplicacao: 80"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Soma: 24') && stdout.includes('Multiplicacao: 80');
+          return { passed: ok, message: ok ? 'Operações aritméticas perfeitas!' : 'Verifique os cálculos.' };
         },
       },
     ],
   },
-
   {
-    id: 'java-loops',
-    title: 'Laços de Repetição',
+    id: 'java-conditionals',
+    title: '5. Condicionais com if e else',
     trackId: 'java',
     category: 'Controle de Fluxo',
-    description: 'Aprenda a iterar com loops for, while e calcular sequências em Java.',
+    description: 'Tome decisões com estruturas lógicas baseadas em booleanos.',
     difficulty: 'Iniciante',
-    xp: 75,
-    estimatedMinutes: 9,
-    theory: `### Laços de Repetição em Java
-
-Loops permitem executar o mesmo trecho de código repetidas vezes.
-
-#### 1. Laço \`for\`
-Ideal quando você já sabe de antemão quantas vezes deve iterar.
+    xp: 50,
+    estimatedMinutes: 7,
+    theory: `### Decisões no Código
 
 \`\`\`java
-for (int i = 1; i <= 5; i++) {
-    System.out.println("Contagem: " + i);
+int nota = 8;
+if (nota >= 7) {
+    System.out.println("Aprovado");
+} else {
+    System.out.println("Recuperação");
 }
-\`\`\`
-
-#### 2. Laço \`while\`
-Executa enquanto uma condição for verdadeira.
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        int pontos = 85;
+        // Se pontos >= 70, imprima "Aprovado"
+        // Senao, imprima "Reprovado"
+        
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        int pontos = 85;
+        if (pontos >= 70) {
+            System.out.println("Aprovado");
+        } else {
+            System.out.println("Reprovado");
+        }
+    }
+}`,
+    instructions: 'Verifique se pontos é maior ou igual a 70 e imprima "Aprovado".',
+    hints: ['Use if (pontos >= 70) { ... } else { ... }'],
+    testCases: [
+      {
+        id: 't-cond',
+        description: 'Imprimir "Aprovado" para 85 pontos',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Aprovado');
+          return { passed: ok, message: ok ? 'Condicional validada!' : 'Esperado: "Aprovado"' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-switch',
+    title: '6. Seleção com switch-case',
+    trackId: 'java',
+    category: 'Controle de Fluxo',
+    description: 'Substitua múltiplos ifs por uma estrutura switch organizada.',
+    difficulty: 'Iniciante',
+    xp: 50,
+    estimatedMinutes: 7,
+    theory: `### A Estrutura switch
 
 \`\`\`java
-int contador = 0;
-while (contador < 3) {
-    System.out.println("While: " + contador);
+int dia = 2;
+switch (dia) {
+    case 1:
+        System.out.println("Domingo");
+        break;
+    case 2:
+        System.out.println("Segunda");
+        break;
+    default:
+        System.out.println("Outro dia");
+}
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        int opcao = 1;
+        // Com switch(opcao):
+        // case 1 -> "Iniciar Jogo"
+        // case 2 -> "Configuracoes"
+        switch (opcao) {
+            case 1:
+                System.out.println("Iniciar Jogo");
+                break;
+            default:
+                System.out.println("Opcao Invalida");
+        }
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        int opcao = 1;
+        switch (opcao) {
+            case 1:
+                System.out.println("Iniciar Jogo");
+                break;
+            default:
+                System.out.println("Opcao Invalida");
+        }
+    }
+}`,
+    instructions: 'Execute o switch para a opção 1 imprimindo "Iniciar Jogo".',
+    hints: ['Verifique o case 1 e o comando break.'],
+    testCases: [
+      {
+        id: 't-switch',
+        description: 'Imprimir "Iniciar Jogo"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Iniciar Jogo');
+          return { passed: ok, message: ok ? 'Switch executado!' : 'Esperado: "Iniciar Jogo"' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-loops-while',
+    title: '7. Laço de Repetição while',
+    trackId: 'java',
+    category: 'Controle de Fluxo',
+    description: 'Repita instruções enquanto uma condição permanecer verdadeira.',
+    difficulty: 'Iniciante',
+    xp: 50,
+    estimatedMinutes: 7,
+    theory: `### Laço while
+
+\`\`\`java
+int contador = 1;
+while (contador <= 3) {
+    System.out.println("Contagem: " + contador);
     contador++;
 }
 \`\`\``,
     initialCode: `public class Main {
     public static void main(String[] args) {
-        // TODO: Crie um laço 'for' para imprimir os números pares de 2 a 10
-        // Dica: Inicie com int i = 2, condição i <= 10 e incremente i += 2
-        // Em cada repetição, imprima: "Par: " + i
-        
+        int i = 1;
+        // Imprima os numeros de 1 a 3 com while
+        while (i <= 3) {
+            System.out.println(i);
+            i++;
+        }
     }
 }`,
     solutionCode: `public class Main {
     public static void main(String[] args) {
-        for (int i = 2; i <= 10; i += 2) {
-            System.out.println("Par: " + i);
+        int i = 1;
+        while (i <= 3) {
+            System.out.println(i);
+            i++;
         }
     }
 }`,
-    instructions: 'Execute o código e veja a contagem de números pares de 2 até 10.',
-    hints: ['O loop incrementa de 2 em 2 (i += 2).'],
+    instructions: 'Execute o laço while imprimindo os números 1, 2 e 3.',
+    hints: ['Incremente i++ a cada repetição.'],
     testCases: [
       {
-        id: 't-loop',
-        description: 'Deve imprimir os pares 2, 4, 6, 8 e 10',
-        validator: (code, output) => {
-          const passed = output.includes('Par: 2') && output.includes('Par: 10');
-          return {
-            passed,
-            message: passed ? 'Laço executado com perfeição!' : 'Valores pares esperados não encontrados na saída.',
-          };
+        id: 't-while',
+        description: 'Imprimir 1, 2 e 3 sequencialmente',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('1') && stdout.includes('2') && stdout.includes('3');
+          return { passed: ok, message: ok ? 'While concluído!' : 'Verifique os valores impressos.' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-loops-for',
+    title: '8. Laço de Repetição for',
+    trackId: 'java',
+    category: 'Controle de Fluxo',
+    description: 'Utilize o laço for clássico com contador, condição e incremento.',
+    difficulty: 'Iniciante',
+    xp: 50,
+    estimatedMinutes: 7,
+    theory: `### Laço for Clássico
+
+\`\`\`java
+for (int i = 0; i < 5; i++) {
+    System.out.println("Indice: " + i);
+}
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        // Crie um loop for de 0 ate 4 (inclusive)
+        // Imprima: "Passo " + i
+        for (int i = 0; i < 5; i++) {
+            System.out.println("Passo " + i);
+        }
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        for (int i = 0; i < 5; i++) {
+            System.out.println("Passo " + i);
+        }
+    }
+}`,
+    instructions: 'Execute o for imprimindo de "Passo 0" até "Passo 4".',
+    hints: ['for (int i = 0; i < 5; i++)'],
+    testCases: [
+      {
+        id: 't-for',
+        description: 'Imprimir passos de 0 a 4',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Passo 0') && stdout.includes('Passo 4');
+          return { passed: ok, message: ok ? 'Loop for perfeito!' : 'Esperado passos de 0 a 4.' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-methods-params',
+    title: '9. Métodos com Parâmetros',
+    trackId: 'java',
+    category: 'Funções e Métodos',
+    description: 'Crie métodos auxiliares estáticos que recebem argumentos.',
+    difficulty: 'Intermediário',
+    xp: 60,
+    estimatedMinutes: 8,
+    theory: `### Definindo Métodos
+
+\`\`\`java
+public static void exibirMensagem(String nome) {
+    System.out.println("Olá, " + nome);
+}
+\`\`\``,
+    initialCode: `public class Main {
+    public static void saudar(String usuario) {
+        System.out.println("Bem-vindo, " + usuario);
+    }
+
+    public static void main(String[] args) {
+        saudar("Dev");
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void saudar(String usuario) {
+        System.out.println("Bem-vindo, " + usuario);
+    }
+
+    public static void main(String[] args) {
+        saudar("Dev");
+    }
+}`,
+    instructions: 'Chame o método saudar passando "Dev" e veja o resultado.',
+    hints: ['saudar("Dev");'],
+    testCases: [
+      {
+        id: 't-method-params',
+        description: 'Imprimir "Bem-vindo, Dev"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Bem-vindo, Dev');
+          return { passed: ok, message: ok ? 'Método executado!' : 'Esperado: "Bem-vindo, Dev"' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-methods-return',
+    title: '10. Métodos com Retorno de Valor',
+    trackId: 'java',
+    category: 'Funções e Métodos',
+    description: 'Retorne cálculos a partir de métodos com return.',
+    difficulty: 'Intermediário',
+    xp: 60,
+    estimatedMinutes: 8,
+    theory: `### Métodos que Retornam Valores
+
+\`\`\`java
+public static int somar(int a, int b) {
+    return a + b;
+}
+\`\`\``,
+    initialCode: `public class Main {
+    public static int multiplicar(int a, int b) {
+        return a * b;
+    }
+
+    public static void main(String[] args) {
+        int resultado = multiplicar(6, 7);
+        System.out.println("Resultado: " + resultado);
+    }
+}`,
+    solutionCode: `public class Main {
+    public static int multiplicar(int a, int b) {
+        return a * b;
+    }
+
+    public static void main(String[] args) {
+        int resultado = multiplicar(6, 7);
+        System.out.println("Resultado: " + resultado);
+    }
+}`,
+    instructions: 'Execute o método multiplicar(6, 7) e imprima "Resultado: 42".',
+    hints: ['Verifique o retorno 42.'],
+    testCases: [
+      {
+        id: 't-method-ret',
+        description: 'Imprimir "Resultado: 42"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Resultado: 42');
+          return { passed: ok, message: ok ? 'Retorno validado!' : 'Esperado: "Resultado: 42"' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-arrays',
+    title: '11. Arrays e Indexação',
+    trackId: 'java',
+    category: 'Estruturas de Dados',
+    description: 'Armazene múltiplos itens homogêneos em um array.',
+    difficulty: 'Intermediário',
+    xp: 60,
+    estimatedMinutes: 8,
+    theory: `### Arrays em Java
+
+\`\`\`java
+int[] numeros = { 10, 20, 30 };
+System.out.println(numeros[0]); // Primeiro item: 10
+System.out.println(numeros.length); // Tamanho: 3
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        int[] notas = { 8, 9, 10 };
+        // Imprima o primeiro item (indice 0) e o tamanho do array
+        System.out.println("Primeira nota: " + notas[0]);
+        System.out.println("Total: " + notas.length);
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        int[] notas = { 8, 9, 10 };
+        System.out.println("Primeira nota: " + notas[0]);
+        System.out.println("Total: " + notas.length);
+    }
+}`,
+    instructions: 'Imprima a primeira nota (8) e o tamanho do array (3).',
+    hints: ['notas[0] e notas.length'],
+    testCases: [
+      {
+        id: 't-arrays-1',
+        description: 'Exibir primeira nota e tamanho',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Primeira nota: 8') && stdout.includes('Total: 3');
+          return { passed: ok, message: ok ? 'Array indexado com sucesso!' : 'Confira notas[0] e notas.length.' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-arrays-iteration',
+    title: '12. Iterando sobre Arrays',
+    trackId: 'java',
+    category: 'Estruturas de Dados',
+    description: 'Percorra e some todos os itens de um array.',
+    difficulty: 'Intermediário',
+    xp: 60,
+    estimatedMinutes: 8,
+    theory: `### Percorrendo com for Tradicional
+
+\`\`\`java
+int[] valores = { 5, 10, 15 };
+int total = 0;
+for (int i = 0; i < valores.length; i++) {
+    total += valores[i];
+}
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        int[] valores = { 10, 20, 30 };
+        int soma = 0;
+        for (int i = 0; i < valores.length; i++) {
+            soma += valores[i];
+        }
+        System.out.println("Soma total: " + soma);
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        int[] valores = { 10, 20, 30 };
+        int soma = 0;
+        for (int i = 0; i < valores.length; i++) {
+            soma += valores[i];
+        }
+        System.out.println("Soma total: " + soma);
+    }
+}`,
+    instructions: 'Some os itens do array {10, 20, 30} e imprima "Soma total: 60".',
+    hints: ['soma += valores[i];'],
+    testCases: [
+      {
+        id: 't-arr-iter',
+        description: 'Imprimir "Soma total: 60"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Soma total: 60');
+          return { passed: ok, message: ok ? 'Iteração e soma corretas!' : 'Esperado: "Soma total: 60"' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-for-each',
+    title: '13. Laço For-Each Aprimorado',
+    trackId: 'java',
+    category: 'Estruturas de Dados',
+    description: 'Use o for-each para percorrer arrays de forma limpa e direta.',
+    difficulty: 'Intermediário',
+    xp: 60,
+    estimatedMinutes: 7,
+    theory: `### For-Each em Java
+
+\`\`\`java
+String[] linguagens = { "Java", "Python", "JS" };
+for (String lang : linguagens) {
+    System.out.println(lang);
+}
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        String[] cursos = { "Java", "Web", "Cloud" };
+        for (String c : cursos) {
+            System.out.println("Curso: " + c);
+        }
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        String[] cursos = { "Java", "Web", "Cloud" };
+        for (String c : cursos) {
+            System.out.println("Curso: " + c);
+        }
+    }
+}`,
+    instructions: 'Imprima cada curso usando o for-each.',
+    hints: ['for (String c : cursos)'],
+    testCases: [
+      {
+        id: 't-foreach',
+        description: 'Imprimir os três cursos',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Curso: Java') && stdout.includes('Curso: Web') && stdout.includes('Curso: Cloud');
+          return { passed: ok, message: ok ? 'For-each validado!' : 'Verifique os cursos impressos.' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-strings-methods',
+    title: '14. Manipulação de Strings',
+    trackId: 'java',
+    category: 'Manipulação de Dados',
+    description: 'Aprenda os métodos length(), toUpperCase() e concat().',
+    difficulty: 'Intermediário',
+    xp: 60,
+    estimatedMinutes: 8,
+    theory: `### Métodos da Classe String
+
+\`\`\`java
+String texto = "java";
+int tamanho = texto.length(); // 4
+String maiusculo = texto.toUpperCase(); // "JAVA"
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        String titulo = "dualdev";
+        System.out.println(titulo.toUpperCase());
+        System.out.println("Tamanho: " + titulo.length());
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        String titulo = "dualdev";
+        System.out.println(titulo.toUpperCase());
+        System.out.println("Tamanho: " + titulo.length());
+    }
+}`,
+    instructions: 'Imprima "DUALDEV" em maiúsculo e seu tamanho "Tamanho: 7".',
+    hints: ['titulo.toUpperCase() e titulo.length()'],
+    testCases: [
+      {
+        id: 't-strings-m',
+        description: 'Exibir DUALDEV e Tamanho: 7',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('DUALDEV') && stdout.includes('Tamanho: 7');
+          return { passed: ok, message: ok ? 'Strings manipuladas com sucesso!' : 'Esperado "DUALDEV" e "Tamanho: 7".' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-string-comparison',
+    title: '15. Comparando Strings com equals()',
+    trackId: 'java',
+    category: 'Manipulação de Dados',
+    description: 'Entenda por que usamos .equals() em vez de == para comparar textos.',
+    difficulty: 'Intermediário',
+    xp: 60,
+    estimatedMinutes: 7,
+    theory: `### Comparação Segura de Strings
+
+Em Java, o operador \`==\` compara a referência de memória de objetos. Para comparar o conteúdo real do texto, usamos \`.equals()\`:
+
+\`\`\`java
+String s1 = "admin";
+if (s1.equals("admin")) {
+    System.out.println("Acesso concedido");
+}
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        String role = "admin";
+        if (role.equals("admin")) {
+            System.out.println("Acesso Permitido");
+        } else {
+            System.out.println("Acesso Negado");
+        }
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        String role = "admin";
+        if (role.equals("admin")) {
+            System.out.println("Acesso Permitido");
+        } else {
+            System.out.println("Acesso Negado");
+        }
+    }
+}`,
+    instructions: 'Execute a verificação com .equals() imprimindo "Acesso Permitido".',
+    hints: ['role.equals("admin")'],
+    testCases: [
+      {
+        id: 't-str-eq',
+        description: 'Imprimir "Acesso Permitido"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Acesso Permitido');
+          return { passed: ok, message: ok ? 'Comparação com .equals() correta!' : 'Esperado: "Acesso Permitido"' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-math',
+    title: '16. Métodos Matemáticos (Math)',
+    trackId: 'java',
+    category: 'Funções e Métodos',
+    description: 'Utilize a classe java.lang.Math para cálculos avançados.',
+    difficulty: 'Intermediário',
+    xp: 60,
+    estimatedMinutes: 7,
+    theory: `### A Classe Math
+
+- \`Math.max(a, b)\`: Retorna o maior valor.
+- \`Math.min(a, b)\`: Retorna o menor valor.
+- \`Math.abs(n)\`: Retorna o valor absoluto.
+- \`Math.sqrt(n)\`: Raiz quadrada.
+
+\`\`\`java
+int maior = Math.max(15, 27); // 27
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        int a = 42;
+        int b = 18;
+        int maior = Math.max(a, b);
+        System.out.println("Maior: " + maior);
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        int a = 42;
+        int b = 18;
+        int maior = Math.max(a, b);
+        System.out.println("Maior: " + maior);
+    }
+}`,
+    instructions: 'Use Math.max para identificar o maior número e imprimir "Maior: 42".',
+    hints: ['Math.max(a, b)'],
+    testCases: [
+      {
+        id: 't-math',
+        description: 'Imprimir "Maior: 42"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Maior: 42');
+          return { passed: ok, message: ok ? 'Cálculo Math executado!' : 'Esperado: "Maior: 42"' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-type-casting',
+    title: '17. Conversão de Tipos (Casting)',
+    trackId: 'java',
+    category: 'Fundamentos',
+    description: 'Converta tipos numéricos primitivos explicitamente.',
+    difficulty: 'Avançado',
+    xp: 70,
+    estimatedMinutes: 8,
+    theory: `### Casting Explícito e Implícito
+
+\`\`\`java
+double valorDecimal = 9.78;
+int valorInteiro = (int) valorDecimal; // Trunca para 9
+System.out.println(valorInteiro);
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        double preco = 19.99;
+        int precoInteiro = (int) preco;
+        System.out.println("Inteiro: " + precoInteiro);
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        double preco = 19.99;
+        int precoInteiro = (int) preco;
+        System.out.println("Inteiro: " + precoInteiro);
+    }
+}`,
+    instructions: 'Faça o casting explícito de double para int e imprima "Inteiro: 19".',
+    hints: ['(int) preco'],
+    testCases: [
+      {
+        id: 't-casting',
+        description: 'Imprimir "Inteiro: 19"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Inteiro: 19');
+          return { passed: ok, message: ok ? 'Casting validado!' : 'Esperado: "Inteiro: 19"' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-arrays-bidimensional',
+    title: '18. Matrizes Bidimensionais',
+    trackId: 'java',
+    category: 'Estruturas de Dados',
+    description: 'Trabalhe com grades e tabelas de linhas e colunas.',
+    difficulty: 'Avançado',
+    xp: 70,
+    estimatedMinutes: 9,
+    theory: `### Matrizes em Java
+
+\`\`\`java
+int[][] matriz = {
+    { 1, 2 },
+    { 3, 4 }
+};
+System.out.println(matriz[0][1]); // Linha 0, Coluna 1 = 2
+\`\`\``,
+    initialCode: `public class Main {
+    public static void main(String[] args) {
+        int[][] grade = {
+            { 10, 20 },
+            { 30, 40 }
+        };
+        System.out.println("Elemento: " + grade[1][1]);
+    }
+}`,
+    solutionCode: `public class Main {
+    public static void main(String[] args) {
+        int[][] grade = {
+            { 10, 20 },
+            { 30, 40 }
+        };
+        System.out.println("Elemento: " + grade[1][1]);
+    }
+}`,
+    instructions: 'Acesse a linha 1 coluna 1 da matriz e imprima "Elemento: 40".',
+    hints: ['grade[1][1]'],
+    testCases: [
+      {
+        id: 't-matriz',
+        description: 'Imprimir "Elemento: 40"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Elemento: 40');
+          return { passed: ok, message: ok ? 'Acesso bidimensional correto!' : 'Esperado: "Elemento: 40"' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-methods-overload',
+    title: '19. Sobrecarga de Métodos (Overload)',
+    trackId: 'java',
+    category: 'Funções e Métodos',
+    description: 'Declare métodos com o mesmo nome e assinaturas de parâmetros diferentes.',
+    difficulty: 'Avançado',
+    xp: 70,
+    estimatedMinutes: 9,
+    theory: `### Sobrecarga (Overloading)
+
+\`\`\`java
+public static int somar(int a, int b) { return a + b; }
+public static int somar(int a, int b, int c) { return a + b + c; }
+\`\`\``,
+    initialCode: `public class Main {
+    public static int somar(int a, int b) {
+        return a + b;
+    }
+    public static int somar(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Soma 2: " + somar(2, 3));
+        System.out.println("Soma 3: " + somar(2, 3, 4));
+    }
+}`,
+    solutionCode: `public class Main {
+    public static int somar(int a, int b) {
+        return a + b;
+    }
+    public static int somar(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Soma 2: " + somar(2, 3));
+        System.out.println("Soma 3: " + somar(2, 3, 4));
+    }
+}`,
+    instructions: 'Execute a sobrecarga imprimindo "Soma 2: 5" e "Soma 3: 9".',
+    hints: ['somar(2, 3) e somar(2, 3, 4)'],
+    testCases: [
+      {
+        id: 't-overload',
+        description: 'Imprimir Soma 2: 5 e Soma 3: 9',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Soma 2: 5') && stdout.includes('Soma 3: 9');
+          return { passed: ok, message: ok ? 'Sobrecarga de métodos validada!' : 'Confira ambas as chamadas.' };
+        },
+      },
+    ],
+  },
+  {
+    id: 'java-desafio-final',
+    title: '20. Desafio Integrador: Calculadora de Média',
+    trackId: 'java',
+    category: 'Projeto Integrador',
+    description: 'Integre variáveis, arrays, loops e métodos em um algoritmo completo.',
+    difficulty: 'Avançado',
+    xp: 100,
+    estimatedMinutes: 12,
+    theory: `### Desafio Final de Java
+
+Você aprendeu a declarar classes, métodos, variáveis, condicionais, loops e arrays.
+Agora vamos construir um analisador de notas completo!`,
+    initialCode: `public class Main {
+    public static double calcularMedia(double[] notas) {
+        double soma = 0;
+        for (double n : notas) {
+            soma += n;
+        }
+        return soma / notas.length;
+    }
+
+    public static void main(String[] args) {
+        double[] notasAluno = { 8.0, 9.0, 10.0 };
+        double media = calcularMedia(notasAluno);
+        System.out.println("Media: " + media);
+        if (media >= 7.0) {
+            System.out.println("Status: Aprovado");
+        }
+    }
+}`,
+    solutionCode: `public class Main {
+    public static double calcularMedia(double[] notas) {
+        double soma = 0;
+        for (double n : notas) {
+            soma += n;
+        }
+        return soma / notas.length;
+    }
+
+    public static void main(String[] args) {
+        double[] notasAluno = { 8.0, 9.0, 10.0 };
+        double media = calcularMedia(notasAluno);
+        System.out.println("Media: " + media);
+        if (media >= 7.0) {
+            System.out.println("Status: Aprovado");
+        }
+    }
+}`,
+    instructions: 'Execute o programa para calcular a média (9.0) e imprimir "Status: Aprovado".',
+    hints: ['Verifique a saída Media: 9.0 e Status: Aprovado.'],
+    testCases: [
+      {
+        id: 't-desafio-java',
+        description: 'Imprimir "Media: 9.0" e "Status: Aprovado"',
+        validator: (code, stdout) => {
+          const ok = stdout.includes('Media: 9.0') && stdout.includes('Status: Aprovado');
+          return { passed: ok, message: ok ? 'Parabéns! Trilha de Java concluída com maestria!' : 'Esperado "Media: 9.0" e "Status: Aprovado".' };
         },
       },
     ],

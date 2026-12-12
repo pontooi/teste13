@@ -1,5 +1,7 @@
 export type TrackId = 'java' | 'python' | 'javascript' | 'html' | 'css';
 
+export type ActiveTab = 'inicio' | 'academia' | 'playground' | 'conquistas' | 'sobre';
+
 export type Difficulty = 'Iniciante' | 'Intermediário' | 'Avançado';
 
 export interface TestCase {
@@ -72,4 +74,70 @@ export interface TestResult {
   description: string;
   passed: boolean;
   message: string;
+}
+
+export interface UserAccessProfile {
+  name: string;
+  email: string;
+  interest: string;
+  persona: string;
+  age?: number;
+  ageGroup: string;
+  registeredAt: string;
+}
+
+export interface TelemetryEvent {
+  sessao: string;
+  tipo: string;
+  timestamp: number;
+  url: string;
+  viewport: { w: number; h: number };
+  scrollY: number;
+  dados: Record<string, any>;
+}
+
+export interface DualDevAccountBackup {
+  userAccess: UserAccessProfile | null;
+  progresso?: {
+    xp?: number;
+    streak?: number;
+    completedLessonIds?: string[];
+    codeDrafts?: Record<string, string>;
+    missions?: Mission[];
+    achievements?: Achievement[];
+    currentTrackId?: TrackId;
+    currentLessonId?: string;
+  };
+}
+
+export interface CookiePreferences {
+  essential: true;
+  preferences: boolean;
+  analytics: boolean;
+  updatedAt: string;
+}
+
+export interface AiModelOption {
+  id: string;
+  label: string;
+  category: 'codigo' | 'raciocinio' | 'geral';
+  description: string;
+}
+
+export interface AiChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  model?: string;
+  timestamp: number;
+}
+
+export interface AiCodeContext {
+  mode: 'academia' | 'playground';
+  language: TrackId;
+  code: string;
+  errorOutput?: string;
+  lessonTitle?: string;
+  lessonDescription?: string;
+  lessonInstructions?: string;
 }

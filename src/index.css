@@ -1,16 +1,8 @@
 @import "tailwindcss";
 
 /* 
- * DualDev - Estética Dark Pastel (100% Modo Escuro)
- * 
- * Filosofia Visual:
- * - Modo Claro eliminado definitivamente. A aplicação opera exclusivamente em Dark Mode refinado.
- * - Paleta de Cores em Tons Pastéis Suaves e Aconchegantes:
- *   • #ffbe82: Pêssego Pastel / Damasco Suave (botões primários de ação, badges e destaques calorosos)
- *   • #9FD6F2: Azul Celeste Pastel (bordas delicadas, realces luminosos e títulos)
- *   • #6fb7db: Azul Cerúleo Pastel (seletores de linguagem, abas ativas e links)
- *   • #86efac / #34d399: Menta Pastel (testes aprovados e lições concluídas)
- *   • #fca5a5: Rosa Pastel (mensagens de erro de execução no terminal)
+ * DualDev Academy - Design System Dark Pastel
+ * Estética de Engenharia de Software de Alta Fidelidade
  */
 
 :root {
@@ -33,50 +25,55 @@
   }
 
   code, pre, .font-mono {
-    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', 'Courier New', monospace;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
   }
 }
 
-/* Cartão Dark Pastel: Superfície em ardósia profundo (#0f172a) com borda suave em celeste pastel */
+/* Transições fluidas e micro-interações ergonômicas */
 .aero-card {
   position: relative;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #0f172a;
   border: 1px solid rgba(159, 214, 242, 0.12);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.35), 0 4px 16px -2px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .aero-card:hover {
-  border-color: rgba(159, 214, 242, 0.28);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.6);
+  border-color: rgba(159, 214, 242, 0.3);
+  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.65);
 }
 
-/* Botão Primário: Pêssego Pastel (#ffbe82) com contraste escuro nítido */
+/* Botão Primário: Pêssego Pastel (#ffbe82) com elevação suave */
 .aero-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background-color: #ffbe82;
   color: #171007;
-  border-radius: 7px;
+  border-radius: 8px;
   border: 1px solid #fca35d;
   font-weight: 600;
-  box-shadow: 0 1px 3px 0 rgba(255, 190, 130, 0.25);
-  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px 0 rgba(255, 190, 130, 0.25);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.18s ease,
+              box-shadow 0.18s ease;
   cursor: pointer;
 }
 
 .aero-btn-primary:hover {
   background-color: #fca35d;
-  box-shadow: 0 2px 8px -1px rgba(255, 190, 130, 0.45);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px 0 rgba(255, 190, 130, 0.4);
 }
 
 .aero-btn-primary:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.98);
 }
 
-/* Botão Secundário Pastel: Superfície de vidro escuro com texto e borda celeste */
+/* Botão Secundário Glass */
 .aero-btn-glass {
   display: inline-flex;
   align-items: center;
@@ -84,10 +81,13 @@
   background-color: #141f30;
   color: #9FD6F2;
   border: 1px solid rgba(159, 214, 242, 0.2);
-  border-radius: 7px;
+  border-radius: 8px;
   font-weight: 500;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
-  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px 0 rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.18s ease,
+              border-color 0.18s ease,
+              color 0.18s ease;
   cursor: pointer;
 }
 
@@ -95,30 +95,42 @@
   background-color: #1b2a40;
   border-color: #9FD6F2;
   color: #ffffff;
+  transform: translateY(-1px);
 }
 
-/* Botão de Sucesso: Menta Pastel (#34d399) */
+.aero-btn-glass:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Botão de Sucesso: Menta Pastel */
 .aero-btn-success {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background-color: #34d399;
   color: #022c22;
-  border-radius: 7px;
+  border-radius: 8px;
   border: 1px solid #10b981;
   font-weight: 600;
-  box-shadow: 0 1px 3px 0 rgba(52, 211, 153, 0.3);
-  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px 0 rgba(52, 211, 153, 0.3);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.18s ease,
+              box-shadow 0.18s ease;
   cursor: pointer;
 }
 
 .aero-btn-success:hover {
   background-color: #10b981;
   color: #ffffff;
-  box-shadow: 0 2px 8px -1px rgba(16, 185, 129, 0.45);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.45);
 }
 
-/* Barra de rolagem minimalista */
+.aero-btn-success:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Barra de rolagem minimalista e fluida */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -131,6 +143,7 @@
 ::-webkit-scrollbar-thumb {
   background: #1e293b;
   border-radius: 9999px;
+  transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {

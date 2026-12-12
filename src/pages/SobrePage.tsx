@@ -1,21 +1,14 @@
 import React, { useState } from 'react';
-import { 
-  Code2, 
-  Cpu, 
-  CheckCircle2, 
-  Keyboard,
-  Zap,
-  Sparkles,
-  Layers,
-  Copy,
-  Check
-} from 'lucide-react';
+import { Code2, Zap, Copy, Check, Sparkles, ShieldCheck, Cookie } from 'lucide-react';
 import { TrackId } from '../types';
 import { getSnippetsByTrack } from '../data/snippets';
 import { LanguageIcon } from '../components/LanguageIcon';
 import { tracks } from '../data/tracks';
+import { useDualDev } from '../context/DualDevContext';
+import { VideoFeedbackSection } from '../components/VideoFeedbackSection';
 
 export const SobrePage: React.FC = () => {
+  const { setIsPrivacyOpen, setIsCookieModalOpen, cookiePreferences } = useDualDev();
   const [selectedSnippetTrack, setSelectedSnippetTrack] = useState<TrackId>('java');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -28,226 +21,144 @@ export const SobrePage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-10">
-      
-      {/* Intro Header */}
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-10 bg-[#0b101b]">
+      {/* Cabeçalho */}
       <div className="text-center space-y-3">
-        <div className="relative inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-gradient-to-b from-sky-400 via-sky-500 to-blue-600 text-white shadow-[0_8px_20px_rgba(2,132,199,0.35)] border border-sky-300/80 mb-2 overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-white/70 to-transparent pointer-events-none" />
-          <Code2 className="h-7 w-7 relative z-10" />
+        <div className="inline-flex items-center justify-center h-12 w-12 rounded-xl bg-gradient-to-br from-[#ffbe82] to-[#6fb7db] text-slate-950 shadow-xs mb-1">
+          <Code2 className="h-6 w-6 stroke-[2.3]" />
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-800 dark:text-white tracking-tight">
-          Sobre o DualDev & Atalhos
+        <h1 className="text-3xl font-extrabold text-white tracking-tight">
+          Sobre o DualDev
         </h1>
-        <p className="text-slate-600 dark:text-sky-200/80 text-sm max-w-xl mx-auto">
-          Uma plataforma de ensino interativo voltada para estudantes e desenvolvedores que buscam dominar lógica de programação, sintaxe moderna e arquitetura de software na prática.
+        <p className="text-slate-400 text-sm max-w-xl mx-auto">
+          Plataforma de ensino prático para dominar linguagens de programação diretamente no navegador e no celular.
         </p>
       </div>
 
-      {/* VS Code Snippets & Autocomplete Section */}
-      <div className="aero-card p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sky-100 dark:border-sky-800/60 pb-5">
+      {/* Snippets e Atalhos */}
+      <div className="aero-card p-6 sm:p-8 space-y-6 bg-[#0f172a]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-sky-800 dark:text-sky-300 font-bold text-base">
-              <Zap className="h-5 w-5 text-sky-500" />
-              <span>Snippets Inteligentes e Autocompletar (Estilo VS Code)</span>
+            <div className="flex items-center gap-2 text-white font-bold text-base">
+              <Zap className="h-4 w-4 text-[#ffbe82]" />
+              <span>Snippets Inteligentes (Estilo VS Code)</span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-sky-300/70 leading-relaxed max-w-2xl">
-              Assim como nas extensões do Visual Studio Code, basta digitar as iniciais do comando (ex: <code className="text-sky-700 dark:text-sky-300 font-mono font-bold bg-sky-100 dark:bg-sky-950 px-1.5 py-0.5 rounded">sout</code> ou <code className="text-sky-700 dark:text-sky-300 font-mono font-bold bg-sky-100 dark:bg-sky-950 px-1.5 py-0.5 rounded">main</code>) no editor e pressionar <kbd className="font-mono font-bold px-1.5 py-0.5 rounded-md bg-sky-200/80 dark:bg-sky-900 text-sky-800 dark:text-sky-200 border border-sky-300 dark:border-sky-700">Tab</kbd> ou <kbd className="font-mono font-bold px-1.5 py-0.5 rounded-md bg-sky-200/80 dark:bg-sky-900 text-sky-800 dark:text-sky-200 border border-sky-300 dark:border-sky-700">Enter</kbd> para completar o bloco de código instantaneamente.
+            <p className="text-xs text-slate-400 leading-relaxed max-w-2xl">
+              Digite o prefixo (ex: <code className="text-[#ffbe82] font-mono px-1 py-0.5 rounded bg-black/30">sout</code> ou <code className="text-[#ffbe82] font-mono px-1 py-0.5 rounded bg-black/30">def</code>) e pressione <kbd className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-[#9FD6F2]">Tab</kbd> para autocompletar.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-100/90 dark:bg-sky-950/80 border border-sky-300/80 dark:border-sky-800/80 text-sky-800 dark:text-sky-300 text-xs font-semibold self-start sm:self-auto shadow-xs">
-            <Sparkles className="h-3.5 w-3.5 text-sky-500" />
-            <span>IntelliSense Ativo</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#141f30] border border-[#9FD6F2]/30 text-[#9FD6F2] text-xs font-semibold shrink-0">
+            <Sparkles className="h-3.5 w-3.5 text-[#ffbe82]" />
+            <span>Atalho Rápido: Tab</span>
           </div>
         </div>
 
-        {/* Track selector tabs for snippets */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-sky-100 dark:border-sky-800/60 no-scrollbar">
-          <span className="text-xs font-mono text-slate-500 dark:text-sky-400/70 pr-2">Linguagem:</span>
+        {/* Seleção de Linguagem para Snippets */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           {tracks.map((t) => {
             const isSelected = t.id === selectedSnippetTrack;
             return (
               <button
                 key={t.id}
                 onClick={() => setSelectedSnippetTrack(t.id)}
-                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-semibold transition-all ${
                   isSelected
-                    ? 'aero-btn-primary shadow-xs'
-                    : 'aero-btn-glass text-slate-700 dark:text-sky-200'
+                    ? 'bg-[#6fb7db] text-slate-950 shadow-xs'
+                    : 'bg-[#141f30] text-slate-300 hover:text-white border border-slate-800'
                 }`}
               >
                 <LanguageIcon trackId={t.id} className="w-3.5 h-3.5" />
                 <span>{t.name}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-black/20 text-white' : 'bg-sky-200/80 dark:bg-sky-900/60 text-sky-800 dark:text-sky-200'}`}>
-                  {getSnippetsByTrack(t.id).length}
-                </span>
               </button>
             );
           })}
         </div>
 
-        {/* Snippets Grid */}
+        {/* Lista de Snippets */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {currentSnippets.map((snippet) => {
-            const isCopied = copiedId === snippet.id;
-
-            return (
-              <div
-                key={snippet.id}
-                className="group relative rounded-2xl border border-sky-100 dark:border-sky-900/60 bg-white/70 dark:bg-sky-950/40 hover:border-sky-300 dark:hover:border-sky-600 p-4 transition-all shadow-xs"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-sky-500 to-cyan-500 text-white font-mono font-bold text-xs shadow-xs">
-                      {snippet.prefix}
-                    </span>
-                    <span className="text-xs font-mono text-slate-500 dark:text-sky-300/70 font-medium">
-                      + Tab
-                    </span>
-                  </div>
-
-                  <button
-                    onClick={() => handleCopySnippet(snippet.id, snippet.body)}
-                    title="Copiar código gerado"
-                    className="flex items-center gap-1 text-[11px] font-mono text-slate-500 dark:text-sky-400 hover:text-sky-700 dark:hover:text-white"
-                  >
-                    {isCopied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-500" />
-                        <span className="text-emerald-600 dark:text-emerald-400 font-bold">Copiado</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5 opacity-60 group-hover:opacity-100" />
-                        <span className="opacity-0 group-hover:opacity-100 transition-opacity">Copiar</span>
-                      </>
-                    )}
-                  </button>
+          {currentSnippets.map((snip) => (
+            <div
+              key={snip.id}
+              className="p-3.5 rounded-lg border border-slate-800 bg-[#0c1422] space-y-2 hover:border-[#6fb7db]/40 transition-colors"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-[#ffbe82]/15 border border-[#ffbe82]/30 text-[#ffbe82] font-mono text-xs font-bold">
+                    {snip.prefix}
+                  </span>
+                  <span className="text-xs font-semibold text-white">{snip.label}</span>
                 </div>
 
-                <div className="text-xs font-semibold text-slate-800 dark:text-white mb-2">
-                  {snippet.description}
-                </div>
-
-                <div className="rounded-xl bg-[#061628] border border-sky-400/20 p-2.5 overflow-x-auto">
-                  <pre className="font-mono text-[11px] text-sky-200 leading-relaxed">
-                    {snippet.body}
-                  </pre>
-                </div>
+                <button
+                  onClick={() => handleCopySnippet(snip.id, snip.body)}
+                  title="Copiar snippet"
+                  className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                >
+                  {copiedId === snip.id ? (
+                    <Check className="h-3.5 w-3.5 text-[#86efac]" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                </button>
               </div>
-            );
-          })}
+
+              <p className="text-[11px] text-slate-400">{snip.description}</p>
+
+              <pre className="p-2 rounded bg-[#070c14] border border-slate-800 font-mono text-xs text-slate-300 overflow-x-auto">
+                {snip.body}
+              </pre>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Keyboard Shortcuts Summary */}
-      <div className="aero-card p-6 space-y-4">
-        <div className="flex items-center gap-2 text-slate-800 dark:text-white font-bold text-sm">
-          <Keyboard className="h-5 w-5 text-sky-500" />
-          <span>Atalhos de Teclado no Editor</span>
+      {/* Vídeo e Formulário de Avaliação */}
+      <VideoFeedbackSection />
+
+      {/* Privacidade, LGPD & Cookies */}
+      <div className="aero-card p-6 sm:p-8 bg-[#0f172a] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="space-y-1.5 max-w-2xl">
+          <div className="flex items-center gap-2 text-white font-bold text-base">
+            <ShieldCheck className="h-4 w-4 text-[#86efac]" />
+            <span>Privacidade, LGPD & Preferências de Cookies</span>
+          </div>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            O DualDev processa seus códigos e progresso localmente no navegador. Consulte nossa Política de Privacidade
+            ou personalize quais cookies opcionais deseja manter ativos.
+          </p>
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
+            <span className="px-2 py-0.5 rounded bg-emerald-950/50 border border-emerald-800/60 text-[#86efac]">
+              Essenciais: Sempre ativos
+            </span>
+            <span className="px-2 py-0.5 rounded bg-[#141f30] border border-slate-700 text-slate-300">
+              Preferências: {cookiePreferences?.preferences === false ? 'Rejeitados' : cookiePreferences ? 'Ativos' : 'Pendente'}
+            </span>
+            <span className="px-2 py-0.5 rounded bg-[#141f30] border border-slate-700 text-slate-300">
+              Analíticos: {cookiePreferences?.analytics === false ? 'Rejeitados' : cookiePreferences ? 'Ativos' : 'Pendente'}
+            </span>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-          <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50/60 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 font-mono">
-            <span className="text-slate-600 dark:text-sky-300/70">Executar Código</span>
-            <kbd className="px-2 py-1 rounded-md bg-white dark:bg-[#071d33] text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 text-[11px] font-bold shadow-xs">
-              Ctrl + Enter
-            </kbd>
-          </div>
-
-          <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50/60 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 font-mono">
-            <span className="text-slate-600 dark:text-sky-300/70">Autocompletar Snippet</span>
-            <kbd className="px-2 py-1 rounded-md bg-white dark:bg-[#071d33] text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 text-[11px] font-bold shadow-xs">
-              Tab / Enter
-            </kbd>
-          </div>
-
-          <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50/60 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 font-mono">
-            <span className="text-slate-600 dark:text-sky-300/70">Abrir Sugestões</span>
-            <kbd className="px-2 py-1 rounded-md bg-white dark:bg-[#071d33] text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 text-[11px] font-bold shadow-xs">
-              Ctrl + Espaço
-            </kbd>
-          </div>
-
-          <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50/60 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 font-mono">
-            <span className="text-slate-600 dark:text-sky-300/70">Navegar Sugestões</span>
-            <kbd className="px-2 py-1 rounded-md bg-white dark:bg-[#071d33] text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 text-[11px] font-bold shadow-xs">
-              Seta Cima / Baixo
-            </kbd>
-          </div>
-
-          <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50/60 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 font-mono">
-            <span className="text-slate-600 dark:text-sky-300/70">Fechar Menu Popover</span>
-            <kbd className="px-2 py-1 rounded-md bg-white dark:bg-[#071d33] text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 text-[11px] font-bold shadow-xs">
-              Esc
-            </kbd>
-          </div>
-
-          <div className="flex items-center justify-between p-3 rounded-xl bg-sky-50/60 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900/60 font-mono">
-            <span className="text-slate-600 dark:text-sky-300/70">Indentar 4 Espaços</span>
-            <kbd className="px-2 py-1 rounded-md bg-white dark:bg-[#071d33] text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/80 text-[11px] font-bold shadow-xs">
-              Tab (sem sugestão)
-            </kbd>
-          </div>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setIsPrivacyOpen(true)}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#141f30] border border-[#6fb7db]/40 text-[#9FD6F2] hover:bg-[#1a2942] text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>Política de Privacidade</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsCookieModalOpen(true)}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#141f30] border border-[#ffbe82]/40 text-[#ffbe82] hover:bg-[#1a2942] text-xs font-semibold transition-colors cursor-pointer"
+          >
+            <Cookie className="h-3.5 w-3.5" />
+            <span>Customizar Cookies</span>
+          </button>
         </div>
       </div>
-
-      {/* Highlights & Execution Architecture */}
-      <div className="aero-card p-6 space-y-6">
-        <div className="flex items-center gap-2 text-sky-800 dark:text-sky-300 font-bold text-sm">
-          <Cpu className="h-5 w-5 text-sky-500" />
-          <span>Motor de Execução Multi-Linguagem no Navegador</span>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-sky-200/80 leading-relaxed">
-          O DualDev conta com interpretadores modernos integrados que analisam e executam o código diretamente no navegador com feedback instantâneo:
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="rounded-2xl border border-sky-100 dark:border-sky-900/60 bg-sky-50/50 dark:bg-sky-950/40 p-4 space-y-2">
-            <div className="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-              <span>Simulador Java Completo</span>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-sky-300/70 leading-relaxed">
-              Mapeamento de <code className="text-sky-700 dark:text-sky-300 font-mono">public class</code>, método principal <code className="text-sky-700 dark:text-sky-300 font-mono">main</code>, métodos estáticos com parâmetros, arrays e captura de <code className="text-sky-700 dark:text-sky-300 font-mono">System.out.println</code>.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-sky-100 dark:border-sky-900/60 bg-sky-50/50 dark:bg-sky-950/40 p-4 space-y-2">
-            <div className="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-              <span>Python Transpiler & Built-ins</span>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-sky-300/70 leading-relaxed">
-              Suporte a loops <code className="text-sky-700 dark:text-sky-300 font-mono">for in</code>, <code className="text-sky-700 dark:text-sky-300 font-mono">range()</code>, funções <code className="text-sky-700 dark:text-sky-300 font-mono">def/return</code>, listas e utilitários <code className="text-sky-700 dark:text-sky-300 font-mono">len, max, min, sum</code>.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-sky-100 dark:border-sky-900/60 bg-sky-50/50 dark:bg-sky-950/40 p-4 space-y-2">
-            <div className="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-              <span>JavaScript ES6+ Seguro</span>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-sky-300/70 leading-relaxed">
-              Console isolado, suporte a arrow functions, métodos funcionais de array (<code className="text-sky-700 dark:text-sky-300 font-mono">map, filter</code>) e desestruturação de objetos com medição de latência em milissegundos.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-sky-100 dark:border-sky-900/60 bg-sky-50/50 dark:bg-sky-950/40 p-4 space-y-2">
-            <div className="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-emerald-500" />
-              <span>HTML5 & CSS3 Semânticos</span>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-sky-300/70 leading-relaxed">
-              Validação de tags estruturais, formulários acessíveis, Flexbox e Grid com analisador de integridade de código em tempo real.
-            </p>
-          </div>
-        </div>
-      </div>
-
     </div>
   );
 };
