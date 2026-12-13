@@ -20,8 +20,24 @@ const FILE_NAMES: Record<TrackId, string> = {
   java: 'Main.java',
   python: 'main.py',
   javascript: 'app.js',
+  c: 'main.c',
+  cpp: 'main.cpp',
+  csharp: 'Program.cs',
   html: 'index.html',
   css: 'styles.css',
+  github: 'README.md',
+};
+
+const DISPLAY_LANG_LABELS: Record<TrackId, string> = {
+  java: 'JAVA',
+  python: 'PYTHON',
+  javascript: 'JAVASCRIPT',
+  c: 'C',
+  cpp: 'C++',
+  csharp: 'C#',
+  html: 'HTML',
+  css: 'CSS',
+  github: 'GITHUB',
 };
 
 export const CodeEditor: React.FC<CodeEditorProps> = ({
@@ -528,7 +544,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
                   <Zap className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">Snippets ({trackId.toUpperCase()})</h3>
+                  <h3 className="text-sm font-semibold text-white">Snippets ({DISPLAY_LANG_LABELS[trackId] || trackId.toUpperCase()})</h3>
                   <p className="text-[11px] text-slate-400">
                     Digite o prefixo e aperte <kbd className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-[10px] text-[#ffbe82]">Tab</kbd>
                   </p>

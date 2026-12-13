@@ -3,6 +3,13 @@ import { TrackId, Lesson, Mission, Achievement, ActiveTab, UserAccessProfile, Du
 import { initialMissions } from '../data/missions';
 import { initialAchievements } from '../data/achievements';
 import { lerConsentimentoCookies, salvarConsentimentoCookies } from '../utils/telemetry';
+import { GITHUB_LAB_MISSIONS, GITHUB_MODULES, GITHUB_SCENARIOS } from '../data/githubCourse';
+
+const GITHUB_STEP_IDS = new Set([
+  ...GITHUB_MODULES.map((m) => m.id),
+  ...GITHUB_LAB_MISSIONS.map((m) => m.id),
+  ...GITHUB_SCENARIOS.map((s) => s.id),
+]);
 
 let cachedLessonsModule: typeof import('../data/lessons') | null = null;
 async function loadLessonsModule() {
@@ -13,6 +20,7 @@ async function loadLessonsModule() {
 }
 
 export type ThemeMode = 'dark';
+export type VisualMode = 'classic' | 'roadmap';
 
 export interface TeamInfo {
   teamName: string;
@@ -37,6 +45,8 @@ const defaultTeamInfo: TeamInfo = {
 interface DualDevContextType {
   theme: ThemeMode;
   toggleTheme: () => void;
+  visualMode: VisualMode;
+  setVisualMode: (mode: VisualMode) => void;
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
   teamInfo: TeamInfo;
@@ -54,6 +64,8 @@ interface DualDevContextType {
   saveDraft: (lessonId: string, code: string) => void;
   resetDraft: (lessonId: string) => void;
   completeLesson: (lessonId: string) => void;
+  completedGithubStepIds: string[];
+  completeGithubStep: (stepId: string, xpReward: number) => void;
   missions: Mission[];
   achievements: Achievement[];
   recordCodeExecution: (trackId: TrackId) => void;
@@ -128,6 +140,16 @@ function getSafeNumber(key: string, fallback: number): number {
 export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme] = useState<ThemeMode>('dark');
   const toggleTheme = useCallback(() => {}, []);
+  const [visualMode, setVisualModeState] = useState<VisualMode>(() => {
+    const saved = getSafeItem<string>('dualdev_visual_mode', 'classic');
+    return saved === 'roadmap' || saved === 'roadmap3d' ? 'roadmap' : 'classic';
+  });
+  const setVisualMode = useCallback((mode: VisualMode) => {
+    setVisualModeState(mode);
+    try {
+      localStorage.setItem('dualdev_visual_mode', JSON.stringify(mode));
+    } catch {}
+  }, []);
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('inicio');
   const [userAccess, setUserAccess] = useState<UserAccessProfile | null>(() =>
@@ -159,6 +181,10 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const [completedLessonIds, setCompletedLessonIds] = useState<string[]>(() =>
     getSafeItem<string[]>('dualdev_completed_lessons', [])
+  );
+
+  const [completedGithubStepIds, setCompletedGithubStepIds] = useState<string[]>(() =>
+    getSafeItem<string[]>('dualdev_github_steps', [])
   );
 
   const [codeDrafts, setCodeDrafts] = useState<Record<string, string>>(() =>
@@ -219,6 +245,7 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
       localStorage.setItem('dualdev_xp', userXp.toString());
       localStorage.setItem('dualdev_streak', streak.toString());
       localStorage.setItem('dualdev_completed_lessons', JSON.stringify(completedLessonIds));
+      localStorage.setItem('dualdev_github_steps', JSON.stringify(completedGithubStepIds));
       localStorage.setItem('dualdev_code_drafts', JSON.stringify(codeDrafts));
       localStorage.setItem('dualdev_missions', JSON.stringify(missions));
       localStorage.setItem('dualdev_achievements', JSON.stringify(achievements));
@@ -226,7 +253,7 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
       localStorage.setItem('dualdev_current_track', JSON.stringify(currentTrackId));
       localStorage.setItem('dualdev_current_lesson', JSON.stringify(currentLessonId));
     } catch {}
-  }, [userXp, streak, completedLessonIds, codeDrafts, missions, achievements, teamInfo, currentTrackId, currentLessonId]);
+  }, [userXp, streak, completedLessonIds, completedGithubStepIds, codeDrafts, missions, achievements, teamInfo, currentTrackId, currentLessonId]);
 
   // Lição ativa memoizada
   const currentLesson = useMemo(() => {
@@ -241,12 +268,18 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   // Seletores derivados
   const trackProgress = useMemo(() => {
+    if (currentTrackId === 'github') {
+      const completed = completedGithubStepIds.filter((id) => GITHUB_STEP_IDS.has(id)).length;
+      const total = GITHUB_STEP_IDS.size;
+      const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+      return { completed, total, percent };
+    }
     const trackLessons = lessonsCatalog.filter((l) => l.trackId === currentTrackId);
     const completed = trackLessons.filter((l) => completedLessonIds.includes(l.id)).length;
     const total = trackLessons.length;
     const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
     return { completed, total, percent };
-  }, [lessonsCatalog, currentTrackId, completedLessonIds]);
+  }, [lessonsCatalog, currentTrackId, completedLessonIds, completedGithubStepIds]);
 
   const levelProgress = useMemo(() => {
     const floor = (userLevel - 1) * 150;
@@ -270,6 +303,7 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
       localStorage.removeItem('dualdev_xp');
       localStorage.removeItem('dualdev_streak');
       localStorage.removeItem('dualdev_completed_lessons');
+      localStorage.removeItem('dualdev_github_steps');
       localStorage.removeItem('dualdev_code_drafts');
       localStorage.removeItem('dualdev_missions');
       localStorage.removeItem('dualdev_achievements');
@@ -278,9 +312,18 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setUserXp(0);
     setStreak(0);
     setCompletedLessonIds([]);
+    setCompletedGithubStepIds([]);
     setCodeDrafts({});
     setMissions(initialMissions);
     setAchievements(initialAchievements);
+  }, []);
+
+  const completeGithubStep = useCallback((stepId: string, xpReward: number) => {
+    setCompletedGithubStepIds((prev) => {
+      if (prev.includes(stepId)) return prev;
+      setUserXp((xp) => xp + xpReward);
+      return [...prev, stepId];
+    });
   }, []);
 
   const completeLesson = useCallback(
@@ -363,10 +406,14 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const interestLower = profile.interest.toLowerCase();
     let targetTrack: TrackId | null = null;
     if (interestLower.includes('python')) targetTrack = 'python';
+    else if (interestLower.includes('c++') || interestLower.includes('cpp')) targetTrack = 'cpp';
+    else if (interestLower.includes('c#') || interestLower.includes('csharp')) targetTrack = 'csharp';
+    else if (interestLower === 'c' || interestLower.startsWith('c (')) targetTrack = 'c';
     else if (interestLower.includes('java') && !interestLower.includes('javascript')) targetTrack = 'java';
     else if (interestLower.includes('javascript')) targetTrack = 'javascript';
     else if (interestLower.includes('html')) targetTrack = 'html';
     else if (interestLower.includes('css')) targetTrack = 'css';
+    else if (interestLower.includes('git')) targetTrack = 'github';
 
     if (targetTrack) {
       setCurrentTrackId(targetTrack);
@@ -501,6 +548,8 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
       value={{
         theme,
         toggleTheme,
+        visualMode,
+        setVisualMode,
         activeTab,
         setActiveTab,
         teamInfo,
@@ -514,6 +563,8 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
         userLevel,
         streak,
         completedLessonIds,
+        completedGithubStepIds,
+        completeGithubStep,
         codeDrafts,
         saveDraft,
         resetDraft,

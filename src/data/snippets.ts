@@ -363,6 +363,190 @@ box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);`,
 }`,
     trackId: 'css',
   },
+
+  // --- C SNIPPETS ---
+  {
+    id: 'c-main',
+    prefix: 'main',
+    label: 'main',
+    description: 'Estrutura padrão C com #include <stdio.h> e int main()',
+    body: `#include <stdio.h>
+
+int main() {
+    printf("Olá, DualDev!\\n");
+    return 0;
+}`,
+    trackId: 'c',
+  },
+  {
+    id: 'c-printf',
+    prefix: 'printf',
+    label: 'printf',
+    description: 'printf com marcador de formato e quebra de linha',
+    body: 'printf("%d\\n", valor);',
+    trackId: 'c',
+  },
+  {
+    id: 'c-fori',
+    prefix: 'fori',
+    label: 'fori',
+    description: 'Laço for clássico em C',
+    body: `for (int i = 0; i < 5; i++) {
+    printf("%d\\n", i);
+}`,
+    trackId: 'c',
+  },
+  {
+    id: 'c-ife',
+    prefix: 'ife',
+    label: 'ife',
+    description: 'Bloco condicional if / else',
+    body: `if (condicao) {
+    
+} else {
+    
+}`,
+    trackId: 'c',
+  },
+  {
+    id: 'c-struct',
+    prefix: 'struct',
+    label: 'struct',
+    description: 'Definição de registro struct em C',
+    body: `struct Aluno {
+    char nome[50];
+    int idade;
+    double nota;
+};`,
+    trackId: 'c',
+  },
+
+  // --- C++ SNIPPETS ---
+  {
+    id: 'cpp-main',
+    prefix: 'main',
+    label: 'main',
+    description: 'Estrutura padrão C++ com <iostream> e std::cout',
+    body: `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Olá, DualDev!" << endl;
+    return 0;
+}`,
+    trackId: 'cpp',
+  },
+  {
+    id: 'cpp-cout',
+    prefix: 'cout',
+    label: 'cout',
+    description: 'Saída formatada com std::cout e endl',
+    body: 'cout << "Valor: " << valor << endl;',
+    trackId: 'cpp',
+  },
+  {
+    id: 'cpp-vec',
+    prefix: 'vec',
+    label: 'vector',
+    description: 'Declaração de std::vector dinâmico',
+    body: `vector<int> numeros = {10, 20, 30};
+numeros.push_back(40);`,
+    trackId: 'cpp',
+  },
+  {
+    id: 'cpp-forr',
+    prefix: 'forr',
+    label: 'forr',
+    description: 'Range-based for moderno em C++',
+    body: `for (auto item : numeros) {
+    cout << item << endl;
+}`,
+    trackId: 'cpp',
+  },
+  {
+    id: 'cpp-class',
+    prefix: 'class',
+    label: 'class',
+    description: 'Classe C++ com encapsulamento private/public',
+    body: `class Produto {
+private:
+    string nome;
+    double preco;
+public:
+    Produto(string n, double p) : nome(n), preco(p) {}
+    void exibir() {
+        cout << nome << " - R$ " << preco << endl;
+    }
+};`,
+    trackId: 'cpp',
+  },
+
+  // --- C# SNIPPETS ---
+  {
+    id: 'cs-cw',
+    prefix: 'cw',
+    label: 'cw',
+    description: 'Console.WriteLine($"...");',
+    body: 'Console.WriteLine($"Olá, {nome}!");',
+    trackId: 'csharp',
+  },
+  {
+    id: 'cs-main',
+    prefix: 'main',
+    label: 'main',
+    description: 'Estrutura padrão C# com class Program e Main',
+    body: `using System;
+
+class Program {
+    static void Main(string[] args) {
+        Console.WriteLine("Olá, DualDev!");
+    }
+}`,
+    trackId: 'csharp',
+  },
+  {
+    id: 'cs-prop',
+    prefix: 'prop',
+    label: 'prop',
+    description: 'Auto-propriedade C# { get; set; }',
+    body: 'public string Nome { get; set; }',
+    trackId: 'csharp',
+  },
+  {
+    id: 'cs-list',
+    prefix: 'list',
+    label: 'list',
+    description: 'Coleção genérica List<T> em C#',
+    body: `List<string> itens = new List<string> { "C#", ".NET" };
+itens.Add("LINQ");`,
+    trackId: 'csharp',
+  },
+  {
+    id: 'cs-foreach',
+    prefix: 'foreach',
+    label: 'foreach',
+    description: 'Laço foreach em C#',
+    body: `foreach (var item in itens) {
+    Console.WriteLine(item);
+}`,
+    trackId: 'csharp',
+  },
+  {
+    id: 'cs-class',
+    prefix: 'class',
+    label: 'class',
+    description: 'Classe C# com propriedade e construtor',
+    body: `class Conta {
+    public string Titular { get; set; }
+    public double Saldo { get; private set; }
+
+    public Conta(string titular, double saldoInicial) {
+        Titular = titular;
+        Saldo = saldoInicial;
+    }
+}`,
+    trackId: 'csharp',
+  },
 ];
 
 export function getSnippetsByTrack(trackId: TrackId): CodeSnippet[] {

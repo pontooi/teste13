@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { HelpCircle, ChevronDown, ChevronUp, Target, CheckCircle, Zap, Clock, ArrowRight, ArrowLeft } from 'lucide-react';
 import { Lesson } from '../types';
+import { LessonVideoBox } from './VideoPlayerCard';
 
 interface TheoryPanelProps {
   lesson: Lesson;
@@ -62,8 +63,33 @@ export const TheoryPanel: React.FC<TheoryPanelProps> = ({
 
       {/* Conteúdo da Teoria */}
       <div className="flex-1 overflow-y-auto p-4 text-slate-300 text-sm leading-relaxed space-y-4 bg-[#0f172a]">
+        {lesson.video && <LessonVideoBox video={lesson.video} lessonId={lesson.id} />}
         <div className="max-w-none text-sm space-y-3">
           {lesson.theory.split('\n\n').map((paragraph, idx) => {
+            const renderInline = (text: string) => {
+              const parts = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
+              return parts.map((part, pIdx) => {
+                if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+                  return (
+                    <code
+                      key={pIdx}
+                      className="px-1.5 py-0.5 mx-0.5 rounded bg-[#070e17] border border-slate-800 font-mono text-[12px] text-[#9FD6F2]"
+                    >
+                      {part.slice(1, -1)}
+                    </code>
+                  );
+                }
+                if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+                  return (
+                    <strong key={pIdx} className="font-semibold text-white">
+                      {part.slice(2, -2)}
+                    </strong>
+                  );
+                }
+                return <React.Fragment key={pIdx}>{part}</React.Fragment>;
+              });
+            };
+
             if (paragraph.startsWith('### ')) {
               return (
                 <h3 key={idx} className="text-sm font-bold text-white tracking-tight pt-2 border-b border-slate-800 pb-1 flex items-center gap-2">
@@ -80,16 +106,28 @@ export const TheoryPanel: React.FC<TheoryPanelProps> = ({
               );
             }
             if (paragraph.startsWith('```')) {
-              const cleaned = paragraph.replace(/```[a-z]*\n?/g, '');
+              const cleaned = paragraph.replace(/```[a-z0-9+#-]*\n?/gi, '');
               return (
                 <div key={idx} className="rounded-md bg-[#070e17] border border-slate-800 p-3 font-mono text-xs overflow-x-auto text-slate-200">
                   <pre>{cleaned}</pre>
                 </div>
               );
             }
+            const lines = paragraph.split('\n');
+            if (lines.every((line) => line.trim().startsWith('- '))) {
+              return (
+                <ul key={idx} className="list-disc list-inside space-y-1.5 text-slate-300 pl-1">
+                  {lines.map((line, lIdx) => (
+                    <li key={lIdx} className="leading-relaxed">
+                      {renderInline(line.trim().slice(2))}
+                    </li>
+                  ))}
+                </ul>
+              );
+            }
             return (
               <p key={idx} className="text-slate-300 leading-relaxed">
-                {paragraph}
+                {renderInline(paragraph)}
               </p>
             );
           })}

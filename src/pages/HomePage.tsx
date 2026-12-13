@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useDualDev } from '../context/DualDevContext';
 import { tracks } from '../data/tracks';
 import { getLessonsByTrack } from '../data/lessons';
+import { GITHUB_MODULES } from '../data/githubCourse';
 import { LanguageIcon } from '../components/LanguageIcon';
+import { HomeRoadmapView } from '../components/HomeRoadmapView';
+import { CFamilyGuideModal, CFamilyIntroBanner } from '../components/CFamilyGuideModal';
+import { TrackVideoBanner } from '../components/VideoPlayerCard';
 import { TrackId } from '../types';
-import { Play, ArrowRight, CheckCircle2, Sparkles, Code2, Cpu, Layers, Database, Check, Trophy } from 'lucide-react';
+import { Play, ArrowRight, CheckCircle2, Sparkles, Code2, Cpu, Layers, Database, Check, Trophy, BookOpen, GitBranch } from 'lucide-react';
 
 const TRACK_HERO: Record<TrackId, { highlight: string; headline: string; description: string }> = {
   java: {
@@ -22,6 +26,21 @@ const TRACK_HERO: Record<TrackId, { highlight: string; headline: string; descrip
     headline: 'e o ecossistema moderno da Web interativa.',
     description: 'Variáveis com escopo seguro (let/const), template literals, arrow functions, programação funcional e objetos.',
   },
+  c: {
+    highlight: 'Linguagem C',
+    headline: 'e a base de desempenho e memória da computação.',
+    description: 'Domine printf, vetores, matrizes, algoritmos clássicos, structs e ponteiros (& e *) com compilação direta no navegador.',
+  },
+  cpp: {
+    highlight: 'C++',
+    headline: 'com STL moderna, referências e Orientação a Objetos.',
+    description: 'Evolua do C para std::cout, std::string, std::vector, algoritmos da STL e os 4 pilares da POO com herança e polimorfismo.',
+  },
+  csharp: {
+    highlight: 'C# (.NET)',
+    headline: 'para produtividade moderna com Propriedades e LINQ.',
+    description: 'Desenvolva com Console.WriteLine, interpolação $"", List<T>, propriedades { get; set; }, interfaces e consultas LINQ.',
+  },
   html: {
     highlight: 'HTML5',
     headline: 'e a estruturação semântica e acessível da Web.',
@@ -31,6 +50,11 @@ const TRACK_HERO: Record<TrackId, { highlight: string; headline: string; descrip
     highlight: 'CSS3',
     headline: 'e o design responsivo de interfaces modernas.',
     description: 'Box Model, alinhamentos com Flexbox, layouts com CSS Grid, tipografia moderna e microinterações fluidas.',
+  },
+  github: {
+    highlight: 'Git & GitHub',
+    headline: 'com simulador visual, vídeos e prática guiada.',
+    description: 'Commits, Branches, Pull Requests, Forks, Issues, GitHub Actions (CI/CD), GitHub Pages e segurança em um método interativo.',
   },
 };
 
@@ -45,10 +69,27 @@ const CATEGORY_ICONS: Record<string, React.FC<any>> = {
 };
 
 export const HomePage: React.FC = () => {
-  const { setActiveTab, currentTrackId, setCurrentTrackId, setCurrentLessonId, completedLessonIds, userAccess } = useDualDev();
+  const {
+    setActiveTab,
+    currentTrackId,
+    setCurrentTrackId,
+    setCurrentLessonId,
+    completedLessonIds,
+    completedGithubStepIds,
+    userAccess,
+    visualMode,
+    setVisualMode,
+  } = useDualDev();
+  const [isCFamilyGuideOpen, setIsCFamilyGuideOpen] = useState(false);
+
+  if (visualMode === 'roadmap') {
+    return <HomeRoadmapView />;
+  }
+
   const currentTrack = tracks.find((t) => t.id === currentTrackId) || tracks[0];
   const activeTrackLessons = getLessonsByTrack(currentTrackId);
   const heroInfo = TRACK_HERO[currentTrackId] || TRACK_HERO.java;
+  const isCFamilyActive = currentTrackId === 'c' || currentTrackId === 'cpp' || currentTrackId === 'csharp';
 
   const handleSelectTrack = (trackId: TrackId) => {
     setCurrentTrackId(trackId);
@@ -109,16 +150,44 @@ export const HomePage: React.FC = () => {
               <Trophy className="h-4 w-4 mr-1.5 text-[#ffbe82]" />
               <span>Missões & Conquistas</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setVisualMode('roadmap')}
+              className="aero-btn-glass px-4 py-2.5 text-sm border-[#9FD6F2]/40 text-[#9FD6F2] hover:border-[#9FD6F2]"
+            >
+              <GitBranch className="h-4 w-4 mr-1.5 text-[#ffbe82]" />
+              <span>Visual Roadmap</span>
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Explicação de diferenças ao selecionar C, C++ ou C# */}
+      {isCFamilyActive && (
+        <CFamilyIntroBanner
+          activeTrackId={currentTrackId as 'c' | 'cpp' | 'csharp'}
+          onSelectTrack={(tid) => handleSelectTrack(tid)}
+          onOpenFullGuide={() => setIsCFamilyGuideOpen(true)}
+        />
+      )}
+
+      {/* Playlist e Videoaula da Trilha Ativa */}
+      <TrackVideoBanner
+        track={currentTrack}
+        onEnterAcademia={() => handleEnterAcademia()}
+      />
 
       {/* Destaques da Trilha */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-bold text-white tracking-tight">Destaques de {currentTrack.name}</h2>
-            <p className="text-xs text-slate-400 mt-0.5">{activeTrackLessons.length} exercícios práticos com execução instantânea:</p>
+            <p className="text-xs text-slate-400 mt-0.5">
+              {currentTrackId === 'github'
+                ? 'Simulador ao vivo de fluxo Git, 8 módulos em vídeo e cenários práticos:'
+                : `${activeTrackLessons.length} exercícios práticos com execução instantânea:`}
+            </p>
           </div>
           <button
             onClick={() => handleEnterAcademia()}
@@ -130,50 +199,94 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {activeTrackLessons.slice(0, 3).map((item) => {
-            const Icon = CATEGORY_ICONS[item.category] || Cpu;
-            const isCompleted = completedLessonIds.includes(item.id);
+          {currentTrackId === 'github'
+            ? [GITHUB_MODULES[0], GITHUB_MODULES[3], GITHUB_MODULES[5]].map((mod) => {
+                const isCompleted = completedGithubStepIds.includes(mod.id);
+                return (
+                  <div
+                    key={mod.id}
+                    onClick={() => handleEnterAcademia()}
+                    className="aero-card group cursor-pointer p-5 transition-all hover:border-[#6fb7db]"
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#141f30] text-[#9FD6F2]">
+                        <GitBranch className="h-4 w-4" />
+                      </div>
+                      {isCompleted ? (
+                        <span className="flex items-center gap-1 text-[11px] font-medium text-[#86efac] bg-emerald-950/40 border border-emerald-800/60 px-2 py-0.5 rounded-md">
+                          <CheckCircle2 className="h-3 w-3" />
+                          Concluído
+                        </span>
+                      ) : (
+                        <span className="text-[11px] font-mono font-medium text-[#ffbe82] bg-[#ffbe82]/10 border border-[#ffbe82]/30 px-2 py-0.5 rounded-md">
+                          +{mod.xp} XP
+                        </span>
+                      )}
+                    </div>
 
-            return (
-              <div
-                key={item.id}
-                onClick={() => handleEnterAcademia(item.id)}
-                className="aero-card group cursor-pointer p-5 transition-all hover:border-[#6fb7db]"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#141f30] text-[#9FD6F2]">
-                    <Icon className="h-4 w-4" />
+                    <div className="text-[11px] font-semibold text-[#6fb7db] mb-1">{mod.category}</div>
+                    <h3 className="text-sm font-bold text-white group-hover:text-[#9FD6F2] transition-colors mb-1.5">{mod.title}</h3>
+                    <p className="text-xs text-slate-400 leading-relaxed mb-4 line-clamp-2">{mod.summary}</p>
+                    <div className="flex items-center gap-1 text-xs font-medium text-slate-300 group-hover:text-[#9FD6F2]">
+                      <span>Explorar na Academia</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
                   </div>
-                  {isCompleted ? (
-                    <span className="flex items-center gap-1 text-[11px] font-medium text-[#86efac] bg-emerald-950/40 border border-emerald-800/60 px-2 py-0.5 rounded-md">
-                      <CheckCircle2 className="h-3 w-3" />
-                      Concluído
-                    </span>
-                  ) : (
-                    <span className="text-[11px] font-mono font-medium text-[#ffbe82] bg-[#ffbe82]/10 border border-[#ffbe82]/30 px-2 py-0.5 rounded-md">
-                      +{item.xp} XP
-                    </span>
-                  )}
-                </div>
+                );
+              })
+            : activeTrackLessons.slice(0, 3).map((item) => {
+                const Icon = CATEGORY_ICONS[item.category] || Cpu;
+                const isCompleted = completedLessonIds.includes(item.id);
 
-                <div className="text-[11px] font-semibold text-[#6fb7db] mb-1">{item.category}</div>
-                <h3 className="text-sm font-bold text-white group-hover:text-[#9FD6F2] transition-colors mb-1.5">{item.title}</h3>
-                <p className="text-xs text-slate-400 leading-relaxed mb-4 line-clamp-2">{item.description}</p>
-                <div className="flex items-center gap-1 text-xs font-medium text-slate-300 group-hover:text-[#9FD6F2]">
-                  <span>Praticar exercício</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </div>
-            );
-          })}
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => handleEnterAcademia(item.id)}
+                    className="aero-card group cursor-pointer p-5 transition-all hover:border-[#6fb7db]"
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#141f30] text-[#9FD6F2]">
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      {isCompleted ? (
+                        <span className="flex items-center gap-1 text-[11px] font-medium text-[#86efac] bg-emerald-950/40 border border-emerald-800/60 px-2 py-0.5 rounded-md">
+                          <CheckCircle2 className="h-3 w-3" />
+                          Concluído
+                        </span>
+                      ) : (
+                        <span className="text-[11px] font-mono font-medium text-[#ffbe82] bg-[#ffbe82]/10 border border-[#ffbe82]/30 px-2 py-0.5 rounded-md">
+                          +{item.xp} XP
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="text-[11px] font-semibold text-[#6fb7db] mb-1">{item.category}</div>
+                    <h3 className="text-sm font-bold text-white group-hover:text-[#9FD6F2] transition-colors mb-1.5">{item.title}</h3>
+                    <p className="text-xs text-slate-400 leading-relaxed mb-4 line-clamp-2">{item.description}</p>
+                    <div className="flex items-center gap-1 text-xs font-medium text-slate-300 group-hover:text-[#9FD6F2]">
+                      <span>Praticar exercício</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                  </div>
+                );
+              })}
         </div>
       </div>
 
       {/* Catálogo Geral de Trilhas */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white tracking-tight">Todas as Trilhas</h2>
-          <span className="text-xs text-slate-400">Clique para selecionar</span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold text-white tracking-tight">Todas as Trilhas</h2>
+            <span className="text-xs text-slate-400">Clique para selecionar ou comparar C, C++ e C#</span>
+          </div>
+          <button
+            onClick={() => setIsCFamilyGuideOpen(true)}
+            className="aero-btn-glass px-3 py-1.5 text-xs text-[#9FD6F2] whitespace-nowrap"
+          >
+            <BookOpen className="h-3.5 w-3.5 mr-1.5 text-[#ffbe82]" />
+            <span>Diferença: C vs C++ vs C#</span>
+          </button>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -221,6 +334,13 @@ export const HomePage: React.FC = () => {
           })}
         </div>
       </div>
+
+      <CFamilyGuideModal
+        isOpen={isCFamilyGuideOpen}
+        onClose={() => setIsCFamilyGuideOpen(false)}
+        activeTrackId={currentTrackId}
+        onSelectTrack={(tid) => handleSelectTrack(tid)}
+      />
     </div>
   );
 };

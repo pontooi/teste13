@@ -8,9 +8,22 @@ import { LanguageIcon } from '../components/LanguageIcon';
 import { AiAssistantPanel } from '../components/AiAssistantPanel';
 import { Bot, Terminal } from 'lucide-react';
 
-const ALL_LANGUAGES: TrackId[] = ['java', 'python', 'javascript', 'html', 'css'];
+type PlaygroundLang = Exclude<TrackId, 'github'>;
 
-const PRESETS: Record<TrackId, { name: string; code: string }[]> = {
+const ALL_LANGUAGES: PlaygroundLang[] = ['java', 'python', 'javascript', 'c', 'cpp', 'csharp', 'html', 'css'];
+
+const LANGUAGE_LABELS: Record<PlaygroundLang, string> = {
+  java: 'JAVA',
+  python: 'PYTHON',
+  javascript: 'JAVASCRIPT',
+  c: 'C',
+  cpp: 'C++',
+  csharp: 'C#',
+  html: 'HTML',
+  css: 'CSS',
+};
+
+const PRESETS: Record<PlaygroundLang, { name: string; code: string }[]> = {
   java: [
     {
       name: 'Classe & Método main',
@@ -51,6 +64,48 @@ const PRESETS: Record<TrackId, { name: string; code: string }[]> = {
     {
       name: 'Cálculo com Reducer & Filtros',
       code: `const precos = [19.90, 49.90, 120.00, 15.00, 89.00];\nconst caros = precos.filter(p => p > 30);\nconst total = precos.reduce((acc, curr) => acc + curr, 0);\n\nconsole.log("Valores acima de R$30:", caros);\nconsole.log(\`Valor Total: R$ \${total.toFixed(2)}\`);\n`,
+    },
+  ],
+  c: [
+    {
+      name: 'Estrutura Base & printf',
+      code: `#include <stdio.h>\n\nint main() {\n    int ano = 2026;\n    double nota = 9.5;\n    printf("DualDev C (%d) - Nota: %.2f\\n", ano, nota);\n    return 0;\n}`,
+    },
+    {
+      name: 'Ponteiros & Swap na Memória',
+      code: `#include <stdio.h>\n\nvoid trocar(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nint main() {\n    int x = 10, y = 50;\n    trocar(&x, &y);\n    printf("Depois do swap: x=%d | y=%d\\n", x, y);\n    return 0;\n}`,
+    },
+    {
+      name: 'Structs & Vetor de Registros',
+      code: `#include <stdio.h>\n\ntypedef struct {\n    char nome[30];\n    double preco;\n} Produto;\n\nint main() {\n    Produto p = {"Teclado Mecanico", 249.90};\n    printf("%s -> R$ %.2f\\n", p.nome, p.preco);\n    return 0;\n}`,
+    },
+  ],
+  cpp: [
+    {
+      name: 'std::cout & std::vector',
+      code: `#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    vector<int> notas = {90, 75, 100, 85};\n    sort(notas.begin(), notas.end());\n    cout << "Notas ordenadas: ";\n    for (auto n : notas) cout << n << " ";\n    cout << endl;\n    return 0;\n}`,
+    },
+    {
+      name: 'Classe POO & Encapsulamento',
+      code: `#include <iostream>\n#include <string>\nusing namespace std;\n\nclass Conta {\nprivate:\n    string titular;\n    double saldo;\npublic:\n    Conta(string t, double s) : titular(t), saldo(s) {}\n    void depositar(double v) { if (v > 0) saldo += v; }\n    void resumo() {\n        cout << titular << ": R$ " << saldo << endl;\n    }\n};\n\nint main() {\n    Conta c("DualDev", 500.0);\n    c.depositar(250.0);\n    c.resumo();\n    return 0;\n}`,
+    },
+    {
+      name: 'Passagem por Referência (&)',
+      code: `#include <iostream>\nusing namespace std;\n\nvoid dobrar(int& x) {\n    x *= 2;\n}\n\nint main() {\n    int pontos = 45;\n    dobrar(pontos);\n    cout << "Pontos dobrados: " << pontos << endl;\n    return 0;\n}`,
+    },
+  ],
+  csharp: [
+    {
+      name: 'Interpolação & Console.WriteLine',
+      code: `using System;\n\nclass Program {\n    static void Main() {\n        string trilha = "C# .NET";\n        double media = 9.35;\n        Console.WriteLine($"Bem-vindo a {trilha}! Media: {media:F2}");\n    }\n}`,
+    },
+    {
+      name: 'Classes, Propriedades & LINQ',
+      code: `using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nclass Produto {\n    public string Nome { get; set; }\n    public double Preco { get; set; }\n    public Produto(string n, double p) { Nome = n; Preco = p; }\n}\n\nclass Program {\n    static void Main() {\n        var itens = new List<Produto> {\n            new Produto("Mouse", 90),\n            new Produto("Monitor", 1100),\n            new Produto("Cabo", 35)\n        };\n        var caros = itens.Where(i => i.Preco > 50).ToList();\n        Console.WriteLine($"Acima de R$50: {caros.Count} | Soma: R$ {caros.Sum(i => i.Preco):F2}");\n    }\n}`,
+    },
+    {
+      name: 'Top-Level Script Moderno',
+      code: `using System;\nusing System.Collections.Generic;\n\nvar linguagens = new List<string> { "C", "C++", "C#" };\nforeach (var lang in linguagens) {\n    Console.WriteLine($"• {lang}");\n}`,
     },
   ],
   html: [
@@ -230,11 +285,11 @@ const PRESETS: Record<TrackId, { name: string; code: string }[]> = {
 
 export const PlaygroundPage: React.FC = () => {
   const { currentTrackId, recordCodeExecution } = useDualDev();
-  const initialLanguage: TrackId = ALL_LANGUAGES.includes(currentTrackId)
-    ? currentTrackId
+  const initialLanguage: PlaygroundLang = ALL_LANGUAGES.includes(currentTrackId as PlaygroundLang)
+    ? (currentTrackId as PlaygroundLang)
     : 'python';
 
-  const [selectedLanguage, setSelectedLanguage] = useState<TrackId>(initialLanguage);
+  const [selectedLanguage, setSelectedLanguage] = useState<PlaygroundLang>(initialLanguage);
   const [selectedPresetIndex, setSelectedPresetIndex] = useState<number>(0);
   const [code, setCode] = useState<string>(PRESETS[initialLanguage][0].code);
   const [activeConsoleTab, setActiveConsoleTab] = useState<'output' | 'tests' | 'preview'>(
@@ -249,7 +304,7 @@ export const PlaygroundPage: React.FC = () => {
     clearOutput,
   } = useCodeRunner(recordCodeExecution);
 
-  const handleLanguageChange = (lang: TrackId) => {
+  const handleLanguageChange = (lang: PlaygroundLang) => {
     setSelectedLanguage(lang);
     setSelectedPresetIndex(0);
     setCode(PRESETS[lang][0].code);
@@ -279,7 +334,7 @@ export const PlaygroundPage: React.FC = () => {
             <span>Playground Livre</span>
           </h1>
           <p className="text-xs text-slate-400 mt-0.5">
-            Escreva e execute códigos livremente em 5 tecnologias com visualização e console ao vivo.
+            Escreva e execute códigos livremente em 8 tecnologias com visualização e console ao vivo.
           </p>
         </div>
 
@@ -295,7 +350,7 @@ export const PlaygroundPage: React.FC = () => {
               }`}
             >
               <LanguageIcon trackId={lang} className="w-3.5 h-3.5" />
-              <span>{lang.toUpperCase()}</span>
+              <span>{LANGUAGE_LABELS[lang] || lang.toUpperCase()}</span>
             </button>
           ))}
 

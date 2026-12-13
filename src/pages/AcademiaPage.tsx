@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { useDualDev } from '../context/DualDevContext';
 import { useCodeRunner } from '../hooks/useCodeRunner';
 import { tracks } from '../data/tracks';
@@ -8,7 +8,13 @@ import { ConsoleOutput } from '../components/ConsoleOutput';
 import { TheoryPanel } from '../components/TheoryPanel';
 import { LanguageIcon } from '../components/LanguageIcon';
 import { AiAssistantPanel } from '../components/AiAssistantPanel';
-import { Bot, CheckCircle2, Circle, Menu, X } from 'lucide-react';
+import { CFamilyGuideModal, C_FAMILY_GUIDE_STORAGE_KEY } from '../components/CFamilyGuideModal';
+import { TrackVideoModal } from '../components/VideoPlayerCard';
+import { Bot, CheckCircle2, Circle, Menu, X, BookOpen, Youtube } from 'lucide-react';
+
+const GitHubStudioPage = lazy(() =>
+  import('./GitHubStudioPage').then((m) => ({ default: m.GitHubStudioPage }))
+);
 
 export const AcademiaPage: React.FC = () => {
   const {
@@ -36,6 +42,28 @@ export const AcademiaPage: React.FC = () => {
     return typeof window !== 'undefined' ? window.innerWidth >= 1280 : false;
   });
   const [isAiOpen, setIsAiOpen] = useState(false);
+  const [isCFamilyGuideOpen, setIsCFamilyGuideOpen] = useState(false);
+  const [isTrackVideoOpen, setIsTrackVideoOpen] = useState(false);
+  const isCFamilyTrack = currentTrackId === 'c' || currentTrackId === 'cpp' || currentTrackId === 'csharp';
+
+  useEffect(() => {
+    if (isCFamilyTrack) {
+      try {
+        if (!localStorage.getItem(C_FAMILY_GUIDE_STORAGE_KEY)) {
+          setIsCFamilyGuideOpen(true);
+        }
+      } catch {
+        setIsCFamilyGuideOpen(true);
+      }
+    }
+  }, [isCFamilyTrack]);
+
+  const handleCloseCFamilyGuide = () => {
+    try {
+      localStorage.setItem(C_FAMILY_GUIDE_STORAGE_KEY, '1');
+    } catch {}
+    setIsCFamilyGuideOpen(false);
+  };
 
   // Hook modular desacoplado inspirado na arquitetura do sub-tv
   const {
@@ -123,37 +151,72 @@ export const AcademiaPage: React.FC = () => {
           })}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 ml-2">
-          <button
-            type="button"
-            onClick={() => setIsAiOpen((prev) => !prev)}
-            title="Abrir Assistente de Código com IA"
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-all shrink-0 cursor-pointer ${
-              isAiOpen
-                ? 'bg-[#9FD6F2]/20 border-[#9FD6F2]/50 text-[#9FD6F2]'
-                : 'bg-[#141f30] text-slate-200 hover:text-white border-slate-700/80 hover:border-[#ffbe82]/50'
-            }`}
-          >
-            <Bot className="h-3.5 w-3.5 text-[#ffbe82]" />
-            <span className="hidden sm:inline">{isAiOpen ? 'Fechar IA' : 'Assistente IA'}</span>
-          </button>
+        {currentTrackId !== 'github' && (
+          <div className="flex items-center gap-2 shrink-0 ml-2">
+            {isCFamilyTrack && (
+              <button
+                type="button"
+                onClick={() => setIsCFamilyGuideOpen(true)}
+                title="Entenda a diferença entre C, C++ e C#"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium bg-[#141f30] text-[#9FD6F2] hover:text-white border border-[#6fb7db]/40 hover:border-[#6fb7db] transition-all shrink-0 whitespace-nowrap cursor-pointer"
+              >
+                <BookOpen className="h-3.5 w-3.5 text-[#ffbe82]" />
+                <span className="hidden md:inline">C vs C++ vs C#</span>
+              </button>
+            )}
+            {currentTrack.videoPlaylist && (
+              <button
+                type="button"
+                onClick={() => setIsTrackVideoOpen(true)}
+                title="Assistir playlist em vídeo da trilha"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium bg-[#141f30] text-slate-200 hover:text-white border border-slate-700/80 hover:border-[#6fb7db] transition-all shrink-0 whitespace-nowrap cursor-pointer"
+              >
+                <Youtube className="h-3.5 w-3.5 text-[#ffbe82]" />
+                <span className="hidden md:inline">Playlist em Vídeo</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setIsAiOpen((prev) => !prev)}
+              title="Abrir Assistente de Código com IA"
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border transition-all shrink-0 cursor-pointer ${
+                isAiOpen
+                  ? 'bg-[#9FD6F2]/20 border-[#9FD6F2]/50 text-[#9FD6F2]'
+                  : 'bg-[#141f30] text-slate-200 hover:text-white border-slate-700/80 hover:border-[#ffbe82]/50'
+              }`}
+            >
+              <Bot className="h-3.5 w-3.5 text-[#ffbe82]" />
+              <span className="hidden sm:inline">{isAiOpen ? 'Fechar IA' : 'Assistente IA'}</span>
+            </button>
 
-          <button
-            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            title={isSidebarOpen ? 'Recolher exercícios' : 'Expandir exercícios'}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all shrink-0 ${
-              isSidebarOpen
-                ? 'bg-[#141f30] text-[#9FD6F2] hover:bg-[#1a2a40] border border-slate-700/80'
-                : 'aero-btn-primary'
-            }`}
-          >
-            <Menu className="h-3.5 w-3.5" />
-            <span>{isSidebarOpen ? 'Recolher' : 'Exercícios'}</span>
-          </button>
-        </div>
+            <button
+              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              title={isSidebarOpen ? 'Recolher exercícios' : 'Expandir exercícios'}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all shrink-0 ${
+                isSidebarOpen
+                  ? 'bg-[#141f30] text-[#9FD6F2] hover:bg-[#1a2a40] border border-slate-700/80'
+                  : 'aero-btn-primary'
+              }`}
+            >
+              <Menu className="h-3.5 w-3.5" />
+              <span>{isSidebarOpen ? 'Recolher' : 'Exercícios'}</span>
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Workspace Principal */}
+      {currentTrackId === 'github' ? (
+        <Suspense
+          fallback={
+            <div className="flex-1 flex items-center justify-center p-12 text-xs text-slate-400">
+              Carregando módulo interativo Git &amp; GitHub...
+            </div>
+          }
+        >
+          <GitHubStudioPage />
+        </Suspense>
+      ) : (
+      /* Workspace Principal */
       <div className="flex-1 flex overflow-hidden">
         
         {/* Painel Lateral Retrátil de Exercícios */}
@@ -307,6 +370,20 @@ export const AcademiaPage: React.FC = () => {
         </div>
 
       </div>
+      )}
+
+      <CFamilyGuideModal
+        isOpen={isCFamilyGuideOpen}
+        onClose={handleCloseCFamilyGuide}
+        activeTrackId={currentTrackId}
+        onSelectTrack={(tid) => setCurrentTrackId(tid)}
+      />
+
+      <TrackVideoModal
+        isOpen={isTrackVideoOpen}
+        onClose={() => setIsTrackVideoOpen(false)}
+        track={currentTrack}
+      />
     </div>
   );
 };

@@ -1,4 +1,4 @@
-export type TrackId = 'java' | 'python' | 'javascript' | 'html' | 'css';
+export type TrackId = 'java' | 'python' | 'javascript' | 'c' | 'cpp' | 'csharp' | 'html' | 'css' | 'github';
 
 export type ActiveTab = 'inicio' | 'academia' | 'playground' | 'conquistas' | 'sobre';
 
@@ -9,6 +9,22 @@ export interface TestCase {
   description: string;
   expectedOutputSnippet?: string;
   validator?: (code: string, output: string) => { passed: boolean; message: string };
+}
+
+export interface VideoResource {
+  videoId: string;
+  title: string;
+  channel: string;
+  playlistId?: string;
+}
+
+export interface TrackVideoInfo {
+  title: string;
+  channel: string;
+  description: string;
+  introVideoId: string;
+  playlistId?: string;
+  isCursoEmVideo?: boolean;
 }
 
 export interface Lesson {
@@ -26,6 +42,7 @@ export interface Lesson {
   instructions: string;
   hints: string[];
   testCases: TestCase[];
+  video?: VideoResource;
 }
 
 export interface Track {
@@ -38,6 +55,7 @@ export interface Track {
   accentColor: string;
   totalLessons: number;
   totalXp: number;
+  videoPlaylist?: TrackVideoInfo;
 }
 
 export interface Mission {

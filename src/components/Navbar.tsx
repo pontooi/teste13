@@ -10,7 +10,9 @@ import {
   Info, 
   Terminal, 
   Compass,
-  LogOut
+  LogOut,
+  LayoutGrid,
+  GitBranch
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -23,7 +25,16 @@ export const Navbar: React.FC = () => {
     setCurrentTrackId,
     userAccess,
     revokeAccess,
+    visualMode,
+    setVisualMode,
   } = useDualDev();
+
+  const handleSelectVisualMode = (mode: 'classic' | 'roadmap') => {
+    setVisualMode(mode);
+    if (activeTab !== 'inicio') {
+      setActiveTab('inicio');
+    }
+  };
 
   return (
     <header className="print:hidden sticky top-0 z-40 w-full border-b border-slate-800/80 bg-[#0e1626]/90 backdrop-blur-md shadow-sm transition-colors">
@@ -74,7 +85,7 @@ export const Navbar: React.FC = () => {
                 <button
                   key={id}
                   onClick={() => setActiveTab(id as any)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-all ${
                     isActive
                       ? 'bg-[#1a2638] text-white border border-[#9FD6F2]/30 shadow-xs'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
@@ -88,9 +99,65 @@ export const Navbar: React.FC = () => {
           </nav>
         </div>
 
-        {/* Controles de Linguagem e Indicador de XP */}
+        {/* Controles de Linguagem, Visual e Indicador de XP */}
         <div className="flex items-center gap-2 sm:gap-2.5">
-          
+          {/* Seletor de Visual do Site (Clássico vs Roadmap) */}
+          <div
+            role="group"
+            aria-label="Modo visual do site"
+            className="hidden lg:inline-flex items-center rounded-md border border-slate-700/80 bg-[#131d2e] p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => handleSelectVisualMode('classic')}
+              title="Visual Clássico"
+              className={`flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium transition-colors ${
+                visualMode === 'classic'
+                  ? 'bg-[#1f2f46] text-white border border-[#9FD6F2]/30'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <LayoutGrid className="h-3 w-3" />
+              <span>Clássico</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectVisualMode('roadmap')}
+              title="Visual Roadmap"
+              className={`flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium transition-colors ${
+                visualMode === 'roadmap'
+                  ? 'bg-[#ffbe82] text-slate-950 font-semibold'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <GitBranch className="h-3 w-3" />
+              <span>Roadmap</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => handleSelectVisualMode(visualMode === 'classic' ? 'roadmap' : 'classic')}
+            title={visualMode === 'classic' ? 'Mudar para Visual Roadmap' : 'Mudar para Visual Clássico'}
+            className={`lg:hidden flex items-center gap-1 px-2 py-1.5 rounded-md border text-[11px] font-medium transition-colors ${
+              visualMode === 'roadmap'
+                ? 'bg-[#ffbe82] text-slate-950 border-[#ffbe82] font-semibold'
+                : 'bg-[#131d2e] text-slate-200 border-slate-700/80 hover:border-[#9FD6F2]/50'
+            }`}
+          >
+            {visualMode === 'classic' ? (
+              <>
+                <GitBranch className="h-3.5 w-3.5 text-[#ffbe82]" />
+                <span className="hidden sm:inline">Roadmap</span>
+              </>
+            ) : (
+              <>
+                <LayoutGrid className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Clássico</span>
+              </>
+            )}
+          </button>
+
           {/* Seletor Rápido de Linguagem */}
           <div className="relative flex items-center">
             <div className="absolute left-2.5 pointer-events-none">

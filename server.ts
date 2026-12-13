@@ -139,7 +139,9 @@ function buildSystemPrompt(context?: CodeContextInput): string {
     context?.mode === 'academia'
       ? 'Trilha / Exercício Guiado da Academia'
       : 'Playground Livre';
-  const language = (context?.language || 'programação').toString().slice(0, 40).toUpperCase();
+  const rawLang = (context?.language || 'programação').toString().slice(0, 40).toLowerCase();
+  const language =
+    rawLang === 'cpp' ? 'C++' : rawLang === 'csharp' ? 'C#' : rawLang.toUpperCase();
 
   const parts: string[] = [
     'Você é o Assistente de Código da DualDev Academy, um tutor de programação paciente, claro e didático.',

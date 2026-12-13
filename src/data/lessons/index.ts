@@ -2,15 +2,27 @@ import { Lesson, TrackId } from '../../types';
 import { javaLessons } from './javaLessons';
 import { pythonLessons } from './pythonLessons';
 import { jsLessons } from './jsLessons';
+import { cLessons } from './cLessons';
+import { cppLessons } from './cppLessons';
+import { csharpLessons } from './csharpLessons';
 import { htmlLessons, cssLessons } from './htmlCssLessons';
+import { LESSON_VIDEOS } from '../videos';
 
-export const allLessons: Lesson[] = [
+const rawLessons: Lesson[] = [
   ...javaLessons,
   ...pythonLessons,
   ...jsLessons,
+  ...cLessons,
+  ...cppLessons,
+  ...csharpLessons,
   ...htmlLessons,
   ...cssLessons,
 ];
+
+export const allLessons: Lesson[] = rawLessons.map((lesson) => ({
+  ...lesson,
+  video: lesson.video ?? LESSON_VIDEOS[lesson.id],
+}));
 
 export function getLessonsByTrack(trackId: TrackId): Lesson[] {
   return allLessons.filter((l) => l.trackId === trackId);
