@@ -1,4 +1,4 @@
-export type TrackId = 'java' | 'python' | 'javascript' | 'c' | 'cpp' | 'csharp' | 'html' | 'css' | 'github';
+export type TrackId = 'java' | 'python' | 'javascript' | 'c' | 'cpp' | 'csharp' | 'html' | 'css' | 'sql' | 'react' | 'nodejs' | 'github';
 
 export type ActiveTab = 'inicio' | 'academia' | 'playground' | 'conquistas' | 'sobre';
 

@@ -413,6 +413,9 @@ export const DualDevProvider: React.FC<{ children: React.ReactNode }> = ({ child
     else if (interestLower.includes('javascript')) targetTrack = 'javascript';
     else if (interestLower.includes('html')) targetTrack = 'html';
     else if (interestLower.includes('css')) targetTrack = 'css';
+    else if (interestLower.includes('sql')) targetTrack = 'sql';
+    else if (interestLower.includes('react')) targetTrack = 'react';
+    else if (interestLower.includes('node')) targetTrack = 'nodejs';
     else if (interestLower.includes('git')) targetTrack = 'github';
 
     if (targetTrack) {

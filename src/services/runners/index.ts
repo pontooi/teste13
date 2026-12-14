@@ -5,6 +5,9 @@ import { runJavaScriptCode } from './jsRunner';
 import { runCCode } from './cRunner';
 import { runCppCode } from './cppRunner';
 import { runCSharpCode } from './csharpRunner';
+import { runSqlCode } from './sqlRunner';
+import { runReactCode } from './reactRunner';
+import { runNodeCode } from './nodeRunner';
 
 export async function executeCode(trackId: TrackId, code: string): Promise<ExecutionResult> {
   switch (trackId) {
@@ -20,6 +23,12 @@ export async function executeCode(trackId: TrackId, code: string): Promise<Execu
       return await runCppCode(code);
     case 'csharp':
       return await runCSharpCode(code);
+    case 'sql':
+      return await runSqlCode(code);
+    case 'react':
+      return await runReactCode(code);
+    case 'nodejs':
+      return await runNodeCode(code);
     case 'html':
     case 'css':
       // For HTML/CSS, return simulated execution result

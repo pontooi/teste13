@@ -547,6 +547,150 @@ itens.Add("LINQ");`,
 }`,
     trackId: 'csharp',
   },
+
+  // --- SQL SNIPPETS ---
+  {
+    id: 'sql-sel',
+    prefix: 'sel',
+    label: 'SELECT * FROM',
+    description: 'Consulta completa em uma tabela SQL',
+    body: 'SELECT * FROM alunos;',
+    trackId: 'sql',
+  },
+  {
+    id: 'sql-where',
+    prefix: 'wh',
+    label: 'SELECT WHERE',
+    description: 'Consulta filtrada com WHERE e ORDER BY',
+    body: `SELECT nome, nota_media
+FROM alunos
+WHERE nota_media >= 8.0
+ORDER BY nota_media DESC;`,
+    trackId: 'sql',
+  },
+  {
+    id: 'sql-join',
+    prefix: 'join',
+    label: 'INNER JOIN',
+    description: 'União entre tabelas relacionadas',
+    body: `SELECT a.nome, c.titulo, m.progresso
+FROM matriculas m
+INNER JOIN alunos a ON m.aluno_id = a.id
+INNER JOIN cursos c ON m.curso_id = c.id;`,
+    trackId: 'sql',
+  },
+  {
+    id: 'sql-group',
+    prefix: 'grp',
+    label: 'GROUP BY',
+    description: 'Agregação por categoria com COUNT e HAVING',
+    body: `SELECT categoria, COUNT(*) AS total
+FROM produtos
+GROUP BY categoria
+HAVING COUNT(*) >= 1;`,
+    trackId: 'sql',
+  },
+  {
+    id: 'sql-ins',
+    prefix: 'ins',
+    label: 'INSERT INTO',
+    description: 'Inserir novo registro em tabela',
+    body: `INSERT INTO produtos (id, nome, categoria, preco, estoque)
+VALUES (6, 'Cabo HDMI', 'Acessórios', 45, 20);`,
+    trackId: 'sql',
+  },
+
+  // --- REACT SNIPPETS ---
+  {
+    id: 'react-rfc',
+    prefix: 'rfc',
+    label: 'Componente App',
+    description: 'Componente funcional React com export default',
+    body: `export default function App() {
+  return (
+    <div>
+      <h1>Olá, React!</h1>
+    </div>
+  );
+}`,
+    trackId: 'react',
+  },
+  {
+    id: 'react-state',
+    prefix: 'ust',
+    label: 'useState Hook',
+    description: 'Estado reativo com useState',
+    body: 'const [valor, setValor] = useState(0);',
+    trackId: 'react',
+  },
+  {
+    id: 'react-effect',
+    prefix: 'uef',
+    label: 'useEffect Hook',
+    description: 'Efeito colateral com array de dependências',
+    body: `useEffect(() => {
+  console.log('Efeito executado!');
+}, []);`,
+    trackId: 'react',
+  },
+  {
+    id: 'react-map',
+    prefix: 'rmap',
+    label: 'Lista .map()',
+    description: 'Renderização de lista com key única',
+    body: `{itens.map((item) => (
+  <li key={item.id}>{item.nome}</li>
+))}`,
+    trackId: 'react',
+  },
+
+  // --- NODE.JS SNIPPETS ---
+  {
+    id: 'node-fs',
+    prefix: 'fsr',
+    label: 'fs.readFileSync',
+    description: 'Ler arquivo com módulo fs',
+    body: `const fs = require('fs');
+const conteudo = fs.readFileSync('dados.txt', 'utf8');
+console.log(conteudo);`,
+    trackId: 'nodejs',
+  },
+  {
+    id: 'node-fsp',
+    prefix: 'fsp',
+    label: 'fs/promises async',
+    description: 'Leitura assíncrona de JSON com await',
+    body: `const fsp = require('fs/promises');
+const dados = JSON.parse(await fsp.readFile('usuarios.json', 'utf8'));
+console.log(dados);`,
+    trackId: 'nodejs',
+  },
+  {
+    id: 'node-http',
+    prefix: 'srv',
+    label: 'Servidor HTTP',
+    description: 'Servidor Node.js com http.createServer',
+    body: `const http = require('http');
+
+const server = http.createServer((req, res) => {
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify({ ok: true, rota: req.url }));
+});
+
+server.listen(3000, () => console.log('Servidor online na porta 3000'));`,
+    trackId: 'nodejs',
+  },
+  {
+    id: 'node-evt',
+    prefix: 'evt',
+    label: 'EventEmitter',
+    description: 'Emissor e listener de eventos Node.js',
+    body: `const { EventEmitter } = require('events');
+const bus = new EventEmitter();
+bus.on('alerta', (msg) => console.log('Evento:', msg));
+bus.emit('alerta', 'Sistema pronto!');`,
+    trackId: 'nodejs',
+  },
 ];
 
 export function getSnippetsByTrack(trackId: TrackId): CodeSnippet[] {

@@ -6,6 +6,9 @@ import { cLessons } from './cLessons';
 import { cppLessons } from './cppLessons';
 import { csharpLessons } from './csharpLessons';
 import { htmlLessons, cssLessons } from './htmlCssLessons';
+import { sqlLessons } from './sqlLessons';
+import { reactLessons } from './reactLessons';
+import { nodeLessons } from './nodeLessons';
 import { LESSON_VIDEOS } from '../videos';
 
 const rawLessons: Lesson[] = [
@@ -17,6 +20,9 @@ const rawLessons: Lesson[] = [
   ...csharpLessons,
   ...htmlLessons,
   ...cssLessons,
+  ...sqlLessons,
+  ...reactLessons,
+  ...nodeLessons,
 ];
 
 export const allLessons: Lesson[] = rawLessons.map((lesson) => ({

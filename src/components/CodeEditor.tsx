@@ -25,6 +25,9 @@ const FILE_NAMES: Record<TrackId, string> = {
   csharp: 'Program.cs',
   html: 'index.html',
   css: 'styles.css',
+  sql: 'consulta.sql',
+  react: 'App.jsx',
+  nodejs: 'server.js',
   github: 'README.md',
 };
 
@@ -37,6 +40,9 @@ const DISPLAY_LANG_LABELS: Record<TrackId, string> = {
   csharp: 'C#',
   html: 'HTML',
   css: 'CSS',
+  sql: 'SQL',
+  react: 'REACT',
+  nodejs: 'NODE.JS',
   github: 'GITHUB',
 };
 

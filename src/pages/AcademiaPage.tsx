@@ -84,7 +84,11 @@ export const AcademiaPage: React.FC = () => {
       const savedCode = codeDrafts[currentLesson.id];
       setEditorCode(savedCode !== undefined ? savedCode : currentLesson.initialCode);
       clearOutput();
-      setActiveConsoleTab(currentTrackId === 'html' || currentTrackId === 'css' ? 'preview' : 'output');
+      setActiveConsoleTab(
+        currentTrackId === 'html' || currentTrackId === 'css' || currentTrackId === 'react'
+          ? 'preview'
+          : 'output'
+      );
     }
   }, [currentLesson?.id, currentTrackId, clearOutput, setActiveConsoleTab]);
 

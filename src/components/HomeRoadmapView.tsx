@@ -24,12 +24,15 @@ const ROADMAP_ORDER: { trackId: TrackId; step: string; stageTitle: string; roleN
   { trackId: 'html', step: '01', stageTitle: 'Estrutura Web (HTML5)', roleNote: 'Semântica, formulários, tabelas e acessibilidade' },
   { trackId: 'css', step: '02', stageTitle: 'Design & Layout (CSS3)', roleNote: 'Box Model, Flexbox, CSS Grid e responsividade' },
   { trackId: 'javascript', step: '03', stageTitle: 'Interatividade (JavaScript)', roleNote: 'ES6+, funções, arrays funcionais e objetos' },
-  { trackId: 'python', step: '04', stageTitle: 'Dados & Scripts (Python)', roleNote: 'Automação, listas, dicionários e lógica limpa' },
-  { trackId: 'java', step: '05', stageTitle: 'Back-end Sólido (Java)', roleNote: 'Tipagem forte, métodos, matrizes e POO' },
-  { trackId: 'c', step: '06', stageTitle: 'Base de Hardware (C)', roleNote: 'Ponteiros (&/*), structs e algoritmos clássicos' },
-  { trackId: 'cpp', step: '07', stageTitle: 'Performance & STL (C++)', roleNote: 'std::vector, referências e POO nativa' },
-  { trackId: 'csharp', step: '08', stageTitle: 'Plataforma .NET (C#)', roleNote: 'Propriedades, interfaces, exceções e LINQ' },
-  { trackId: 'github', step: '09', stageTitle: 'Versionamento & Cloud (Git & GitHub)', roleNote: 'Commits, Branches, Pull Requests, Actions e Pages' },
+  { trackId: 'react', step: '04', stageTitle: 'Front-end Reativo (React)', roleNote: 'JSX, componentes, props, useState, useEffect e UI ao vivo' },
+  { trackId: 'nodejs', step: '05', stageTitle: 'Back-end & APIs (Node.js)', roleNote: 'Módulos nativos (fs, path, crypto), EventEmitter e HTTP' },
+  { trackId: 'sql', step: '06', stageTitle: 'Banco de Dados (SQL)', roleNote: 'SELECT, filtros, GROUP BY, JOINs, DML e DDL relacional' },
+  { trackId: 'python', step: '07', stageTitle: 'Dados & Scripts (Python)', roleNote: 'Automação, listas, dicionários e lógica limpa' },
+  { trackId: 'java', step: '08', stageTitle: 'Back-end Sólido (Java)', roleNote: 'Tipagem forte, métodos, matrizes e POO' },
+  { trackId: 'c', step: '09', stageTitle: 'Base de Hardware (C)', roleNote: 'Ponteiros (&/*), structs e algoritmos clássicos' },
+  { trackId: 'cpp', step: '10', stageTitle: 'Performance & STL (C++)', roleNote: 'std::vector, referências e POO nativa' },
+  { trackId: 'csharp', step: '11', stageTitle: 'Plataforma .NET (C#)', roleNote: 'Propriedades, interfaces, exceções e LINQ' },
+  { trackId: 'github', step: '12', stageTitle: 'Versionamento & Cloud (Git & GitHub)', roleNote: 'Commits, Branches, Pull Requests, Actions e Pages' },
 ];
 
 export const HomeRoadmapView: React.FC = () => {

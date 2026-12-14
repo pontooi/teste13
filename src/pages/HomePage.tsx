@@ -51,6 +51,21 @@ const TRACK_HERO: Record<TrackId, { highlight: string; headline: string; descrip
     headline: 'e o design responsivo de interfaces modernas.',
     description: 'Box Model, alinhamentos com Flexbox, layouts com CSS Grid, tipografia moderna e microinterações fluidas.',
   },
+  sql: {
+    highlight: 'SQL',
+    headline: 'para consultar, filtrar, relacionar e modelar bancos.',
+    description: 'Pratique SELECT, WHERE, LIKE, agregações, GROUP BY, INNER/LEFT JOIN, INSERT, UPDATE, DELETE e DDL direto no navegador.',
+  },
+  react: {
+    highlight: 'React',
+    headline: 'e interfaces reativas com componentes e Hooks.',
+    description: 'Construa UIs declarativas com JSX, props, listas dinâmicas, useState, formulários, State Lift, useEffect e visualização web ao vivo.',
+  },
+  nodejs: {
+    highlight: 'Node.js',
+    headline: 'para construir APIs, scripts e servidores Back-end.',
+    description: 'Explore process, módulos nativos (os, path, fs, crypto, events), async/await, EventEmitter e servidores HTTP em tempo real.',
+  },
   github: {
     highlight: 'Git & GitHub',
     headline: 'com simulador visual, vídeos e prática guiada.',

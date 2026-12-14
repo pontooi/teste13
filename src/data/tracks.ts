@@ -6,6 +6,9 @@ import { cLessons } from './lessons/cLessons';
 import { cppLessons } from './lessons/cppLessons';
 import { csharpLessons } from './lessons/csharpLessons';
 import { htmlLessons, cssLessons } from './lessons/htmlCssLessons';
+import { sqlLessons } from './lessons/sqlLessons';
+import { reactLessons } from './lessons/reactLessons';
+import { nodeLessons } from './lessons/nodeLessons';
 import { TRACK_VIDEO_PLAYLISTS } from './videos';
 import { GITHUB_LAB_MISSIONS, GITHUB_MODULES, GITHUB_SCENARIOS } from './githubCourse';
 
@@ -103,6 +106,39 @@ const baseTracks: Track[] = [
     accentColor: 'from-sky-500 to-blue-600',
     totalLessons: cssLessons.length,
     totalXp: cssLessons.reduce((acc, curr) => acc + curr.xp, 0),
+  },
+  {
+    id: 'sql',
+    name: 'SQL',
+    tagline: 'Bancos relacionais, queries, JOINs e modelagem',
+    description: 'Consulte e manipule dados reais com SELECT, WHERE, agregações, GROUP BY, INNER/LEFT JOIN, INSERT, UPDATE, DELETE e DDL direto no navegador.',
+    iconName: 'Database',
+    badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+    accentColor: 'from-emerald-500 to-teal-600',
+    totalLessons: sqlLessons.length,
+    totalXp: sqlLessons.reduce((acc, curr) => acc + curr.xp, 0),
+  },
+  {
+    id: 'react',
+    name: 'React',
+    tagline: 'Interfaces reativas com JSX, Props e Hooks',
+    description: 'Construa componentes interativos com visualização web ao vivo: JSX, props, listas com map, useState, formulários, State Lift, useEffect e useReducer.',
+    iconName: 'Atom',
+    badgeColor: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
+    accentColor: 'from-cyan-400 to-sky-500',
+    totalLessons: reactLessons.length,
+    totalXp: reactLessons.reduce((acc, curr) => acc + curr.xp, 0),
+  },
+  {
+    id: 'nodejs',
+    name: 'Node.js',
+    tagline: 'APIs Back-end, File System, Eventos e HTTP',
+    description: 'Programe JavaScript no servidor com process, módulos nativos (os, path, fs, crypto, events), async/await, EventEmitter e servidores HTTP.',
+    iconName: 'Server',
+    badgeColor: 'bg-lime-500/10 text-lime-400 border-lime-500/20',
+    accentColor: 'from-lime-500 to-emerald-600',
+    totalLessons: nodeLessons.length,
+    totalXp: nodeLessons.reduce((acc, curr) => acc + curr.xp, 0),
   },
   {
     id: 'github',

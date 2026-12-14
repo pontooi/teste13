@@ -22,7 +22,7 @@ export const ConsoleOutput: React.FC<ConsoleOutputProps> = ({
   trackId,
   code = '',
 }) => {
-  const isWebTrack = trackId === 'html' || trackId === 'css';
+  const isWebTrack = trackId === 'html' || trackId === 'css' || trackId === 'react';
   const hasTests = testResults.length > 0;
   const passedTestsCount = testResults.filter((t) => t.passed).length;
   const allTestsPassed = hasTests && passedTestsCount === testResults.length;

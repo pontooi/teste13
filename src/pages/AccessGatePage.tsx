@@ -167,11 +167,11 @@ export const AccessGatePage: React.FC = () => {
               </h1>
 
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-                Domine <strong>Java, Python, JavaScript, C, C++, C#, HTML5 e CSS3</strong> com 320 desafios guiados,
+                Domine <strong>Java, Python, JavaScript, React, Node.js, SQL, C, C++, C#, HTML5, CSS3 e Git & GitHub</strong> com exercícios guiados,
                 editor inteligente com auto-tab, terminal em tempo real e visualização web ao vivo — direto no seu PC ou celular.
               </p>
 
-              {/* Chips das 8 linguagens */}
+              {/* Chips das trilhas */}
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 {tracks.map((t) => (
                   <div
@@ -212,7 +212,7 @@ export const AccessGatePage: React.FC = () => {
                   <span>Por que estudar no DualDev?</span>
                 </h2>
                 <span className="text-[11px] font-mono text-[#86efac] bg-emerald-950/50 border border-emerald-800/60 px-2 py-0.5 rounded">
-                  320 Aulas
+                  12 Trilhas
                 </span>
               </div>
 
@@ -253,9 +253,9 @@ export const AccessGatePage: React.FC = () => {
                 <div className="h-9 w-9 rounded-lg bg-[#ffbe82]/15 text-[#ffbe82] flex items-center justify-center">
                   <Code2 className="h-5 w-5" />
                 </div>
-                <h3 className="text-base font-bold text-white">8 Trilhas, 320 Exercícios</h3>
+                <h3 className="text-base font-bold text-white">12 Trilhas Full-Stack</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  40 aulas práticas por linguagem com teoria estruturada, código de exemplo, editor com auto-tab e correção automática.
+                  Aulas práticas com teoria estruturada, videoaulas em português, editor com auto-tab e correção automática.
                 </p>
               </article>
 
@@ -265,7 +265,7 @@ export const AccessGatePage: React.FC = () => {
                 </div>
                 <h3 className="text-base font-bold text-white">Playground + Web Preview</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Laboratório livre para testar ideias em Python, Java, JS, C, C++, C#, HTML e CSS com execução instantânea.
+                  Laboratório livre para testar ideias em React, Node.js, SQL, Python, Java, JS, C, C++, C#, HTML e CSS.
                 </p>
               </article>
 
@@ -377,11 +377,15 @@ export const AccessGatePage: React.FC = () => {
                       <option value="Python">Python (Lógica e Scripts)</option>
                       <option value="Java">Java (Estrutura e POO)</option>
                       <option value="JavaScript">JavaScript (Web Moderna)</option>
+                      <option value="React">React (Componentes & Hooks)</option>
+                      <option value="Node.js">Node.js (APIs Back-end)</option>
+                      <option value="SQL">SQL (Bancos Relacionais)</option>
                       <option value="C (Fundamentos e Ponteiros)">C (Fundamentos e Ponteiros)</option>
                       <option value="C++ (STL e POO)">C++ (STL e POO)</option>
                       <option value="C# (.NET e LINQ)">C# (.NET e LINQ)</option>
                       <option value="HTML5">HTML5 (Estrutura Web)</option>
                       <option value="CSS3">CSS3 (Design & Layouts)</option>
+                      <option value="Git & GitHub">Git & GitHub (Versionamento)</option>
                     </select>
                   </div>
 

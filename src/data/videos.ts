@@ -12,6 +12,9 @@ const PL_HTML4 = 'PLW2I4Qj5IcjU';
 const PL_HTML5 = 'PLZcTjnKVgu-Y';
 const PL_ALGO = 'PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV';
 const PL_CPP = 'PLx4x_zx8csUjczg1qPHavU1vw1IkBcm40';
+const PL_SQL = 'PLHz_AreHm4dkBs-795Dsgvau_ekxg8g1r';
+const PL_REACT = 'PLnDvRpP8BneyVA0SZ2okm-QBojomniQVO';
+const PL_NODE = 'PLJ_KhUnlXUPtbtLwaxxUxHqvcNQndmI4B';
 
 export const TRACK_VIDEO_PLAYLISTS: Record<TrackId, TrackVideoInfo> = {
   java: {
@@ -84,6 +87,33 @@ export const TRACK_VIDEO_PLAYLISTS: Record<TrackId, TrackVideoInfo> = {
     introVideoId: 'vPNIAJ9B4hg',
     playlistId: PL_HTML2,
     isCursoEmVideo: true,
+  },
+  sql: {
+    title: 'Curso de Banco de Dados MySQL — Curso em Vídeo',
+    channel: 'Curso em Vídeo (Gustavo Guanabara)',
+    description:
+      'Aprenda SQL na prática em português: SELECT, WHERE, LIKE, agregações, GROUP BY, INNER/LEFT JOIN, INSERT, UPDATE, DELETE, CREATE e ALTER TABLE.',
+    introVideoId: 'Ofktsne-utM',
+    playlistId: PL_SQL,
+    isCursoEmVideo: true,
+  },
+  react: {
+    title: 'Curso de React Completo — Hora de Codar',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    description:
+      'Construa interfaces reativas com JSX, componentes, props, children, renderização condicional, listas, useState, useEffect, formulários e State Lift.',
+    introVideoId: 'FXqX7oof0I4',
+    playlistId: PL_REACT,
+    isCursoEmVideo: false,
+  },
+  nodejs: {
+    title: 'Curso de Node.js para Back-end — Guia do Programador',
+    channel: 'Victor Lima (Guia do Programador) · CFBCursos',
+    description:
+      'Domine JavaScript no servidor: process, módulos nativos (os, path, fs, crypto, events), async/await, servidores HTTP e rotas JSON.',
+    introVideoId: 'LLqq6FemMNQ',
+    playlistId: PL_NODE,
+    isCursoEmVideo: false,
   },
   github: {
     title: 'Curso de Git e GitHub Completo — Curso em Vídeo',
@@ -1344,5 +1374,370 @@ export const LESSON_VIDEOS: Record<string, VideoResource> = {
     title: 'Crie seu portfólio do ZERO com HTML5 e CSS3 — Projeto Final',
     channel: 'Curso em Vídeo',
     playlistId: PL_HTML5,
+  },
+
+  // ================= SQL (20) =================
+  'sql-1': {
+    videoId: 'Ofktsne-utM',
+    title: 'Curso MySQL #01 - O que é um Banco de Dados?',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-2': {
+    videoId: 'GaOlyL3Uv9M',
+    title: 'Curso MySQL #11 - Obtendo Dados das Tabelas (SELECT Parte 1)',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-3': {
+    videoId: 'GaOlyL3Uv9M',
+    title: 'Curso MySQL #11 - Filtros com WHERE no SELECT',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-4': {
+    videoId: 'q4hPo83-Buo',
+    title: 'Curso MySQL #12 - SELECT Parte 2 (Operadores Lógicos)',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-5': {
+    videoId: 'q4hPo83-Buo',
+    title: 'Curso MySQL #12 - Buscas por Padrão com LIKE e %',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-6': {
+    videoId: 'q4hPo83-Buo',
+    title: 'Curso MySQL #12 - Filtros IN e BETWEEN na Prática',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-7': {
+    videoId: 'GaOlyL3Uv9M',
+    title: 'Curso MySQL #11 - Ordenando Resultados com ORDER BY',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-8': {
+    videoId: 'q4hPo83-Buo',
+    title: 'Curso MySQL #12 - DISTINCT e Paginação de Consultas',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-9': {
+    videoId: 'q4hPo83-Buo',
+    title: 'Curso MySQL #12 - Funções de Agregação COUNT, SUM e AVG',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-10': {
+    videoId: 'q4hPo83-Buo',
+    title: 'Curso MySQL #12 - Encontrando Extremos com MIN e MAX',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-11': {
+    videoId: 'ocyVJ9gRUaE',
+    title: 'Curso MySQL #13 - SELECT Parte 3 (Agrupamento GROUP BY)',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-12': {
+    videoId: 'ocyVJ9gRUaE',
+    title: 'Curso MySQL #13 - Filtrando Grupos com HAVING',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-13': {
+    videoId: 'paZNDJAPT4E',
+    title: 'Curso MySQL #15 - Chaves Estrangeiras e JOIN',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-14': {
+    videoId: 'paZNDJAPT4E',
+    title: 'Curso MySQL #15 - INNER JOIN e LEFT JOIN Explicados',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-15': {
+    videoId: 'NCG9niOlm40',
+    title: 'Curso MySQL #05 - Inserindo Dados na Tabela (INSERT INTO)',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-16': {
+    videoId: 'wXViczeTr6Q',
+    title: 'Curso MySQL #07 - Manipulando Linhas (UPDATE, DELETE e TRUNCATE)',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-17': {
+    videoId: 'wXViczeTr6Q',
+    title: 'Curso MySQL #07 - Removendo Registros com DELETE',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-18': {
+    videoId: 'm9YPlX0fcJk',
+    title: 'Curso MySQL #03 - Criando o Primeiro Banco e Tabelas',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-19': {
+    videoId: 'To9qUcEMuY0',
+    title: 'Curso MySQL #06 - Alterando a Estrutura com ALTER TABLE',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+  'sql-20': {
+    videoId: 'jx2ne8iZMOA',
+    title: 'Curso MySQL #16 - INNER JOIN com Várias Tabelas',
+    channel: 'Curso em Vídeo',
+    playlistId: PL_SQL,
+  },
+
+  // ================= REACT (20) =================
+  'react-1': {
+    videoId: 'FXqX7oof0I4',
+    title: 'Curso React #01 - Introdução ao React',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-2': {
+    videoId: '9iKNxnFJY_Q',
+    title: 'Curso React #03 - Entendendo o JSX e Expressões',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-3': {
+    videoId: '2cNLJlbudPU',
+    title: 'Curso React #07 - React Fragments',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-4': {
+    videoId: '-wrsG0IGc-M',
+    title: 'Curso React #04 - Criando Componentes em React',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-5': {
+    videoId: 'ZLtBdpwg8tI',
+    title: 'Curso React #05 - Trabalhando com Props',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-6': {
+    videoId: 'hcp1LqP2OCE',
+    title: 'Curso React #08 - Avançando em Props e Children',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-7': {
+    videoId: '20hlPRPVMoU',
+    title: 'Curso React #06 - Inserindo CSS e Estilos no React',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-8': {
+    videoId: '7ewepbLCvHc',
+    title: 'Curso React #12 - Renderização Condicional',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-9': {
+    videoId: 'yEhuRXccoGE',
+    title: 'Curso React #13 - Renderização de Listas com map()',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-10': {
+    videoId: 'yEhuRXccoGE',
+    title: 'Curso React #13 - Listas Filtradas e Chaves Únicas',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-11': {
+    videoId: 'uqmRi4JXk3s',
+    title: 'Curso React #09 - Eventos (onClick, onChange, onSubmit)',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-12': {
+    videoId: 'keEUn64Ceig',
+    title: 'Curso React #10 - useState na Prática',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-13': {
+    videoId: 'uqmRi4JXk3s',
+    title: 'Curso React #09 - Inputs Controlados com onChange',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-14': {
+    videoId: 'keEUn64Ceig',
+    title: 'Curso React #10 - Formulários e Listas com useState',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-15': {
+    videoId: '01Gj6i2wlS4',
+    title: 'Curso React #14 - Elevação de Estado (State Lift)',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-16': {
+    videoId: 'obUEByaiwtY',
+    title: 'Curso React #11 - Passando Eventos e Efeitos entre Componentes',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-17': {
+    videoId: 'hcp1LqP2OCE',
+    title: 'Curso React #08 - Otimização e Padrões de Componentes',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-18': {
+    videoId: 'obUEByaiwtY',
+    title: 'Curso React #11 - Hooks e Referências no React',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-19': {
+    videoId: '01Gj6i2wlS4',
+    title: 'Curso React #14 - Gerenciamento de Estado Escalável',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+  'react-20': {
+    videoId: 'eJ8W3l371Jg',
+    title: 'Curso React #15 - Estrutura de Aplicação e Rotas',
+    channel: 'Matheus Battisti (Hora de Codar)',
+    playlistId: PL_REACT,
+  },
+
+  // ================= NODE.JS (20) =================
+  'node-1': {
+    videoId: 'LLqq6FemMNQ',
+    title: 'Curso de Node.js #01 - O que é Node.JS?',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-2': {
+    videoId: '5fuoA7pGH_Y',
+    title: 'Curso de Node.js #03 - Node na Prática',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-3': {
+    videoId: 'bWSkUscBeZc',
+    title: 'Curso de Node.js #04 - Módulos no Node.js',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-4': {
+    videoId: 'bWSkUscBeZc',
+    title: 'Curso de Node.js #04 - Módulos Nativos e Caminhos',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-5': {
+    videoId: '5fuoA7pGH_Y',
+    title: 'Curso de Node.js #03 - Scripts e Leitura de Dados',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-6': {
+    videoId: 'UkwLcuzJRDQ',
+    title: 'Curso de Node.js #10 - Arquivos e Respostas no Servidor',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-7': {
+    videoId: 'MlhNP1UbCRA',
+    title: 'Curso de Node.js #13 - Manipulando Dados Persistidos',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-8': {
+    videoId: 'XN705pQeoyU',
+    title: 'Curso de Node.js #01 - JavaScript Assíncrono no Servidor',
+    channel: 'CFBCursos',
+  },
+  'node-9': {
+    videoId: '5fuoA7pGH_Y',
+    title: 'Curso de Node.js #03 - Event Loop e Execução Não-Bloqueante',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-10': {
+    videoId: 'bWSkUscBeZc',
+    title: 'Curso de Node.js #04 - Arquitetura Modular e Eventos',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-11': {
+    videoId: '522HiDiAf0w',
+    title: 'Curso de Node.js #02 - Ambiente, Binários e Runtime',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-12': {
+    videoId: 'QnTCre0HHv8',
+    title: 'Curso de Node.js #05 - Protocolo HTTP e Segurança',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-13': {
+    videoId: 'G9b-Zi0rg3o',
+    title: 'Curso de Node.js #08 - Parâmetros de URL e Query',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-14': {
+    videoId: 'QnTCre0HHv8',
+    title: 'Curso de Node.js #05 - Criando Servidor HTTP Nativo',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-15': {
+    videoId: 'UMI7kFwmAHo',
+    title: 'Curso de Node.js #07 - Rotas e Endpoints HTTP',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-16': {
+    videoId: 'pohvlFd0byI',
+    title: 'Curso de Node.js #06 - Introdução ao Express',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-17': {
+    videoId: 'u3MrPxq_RyA',
+    title: 'Curso de Node.js #09 - Fluxo de Desenvolvimento e Erros',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-18': {
+    videoId: 'YfG6MgedXTc',
+    title: 'Curso de Node.js #15 - Validação e Atualização de Dados',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-19': {
+    videoId: 'IPbLptXXXc0',
+    title: 'Curso de Node.js #12 - Persistência e Modelagem de Dados',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
+  },
+  'node-20': {
+    videoId: 'QA2pmm8FC60',
+    title: 'Curso de Node.js #14 - CRUD Completo e API Back-end',
+    channel: 'Victor Lima (Guia do Programador)',
+    playlistId: PL_NODE,
   },
 };

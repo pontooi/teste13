@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { TrackId } from '../types';
-import { RefreshCw, Smartphone, Monitor, Globe, ExternalLink } from 'lucide-react';
+import { buildReactComponent } from '../services/runners/reactRunner';
+import { RefreshCw, Smartphone, Monitor, Globe } from 'lucide-react';
 
 interface WebPreviewProps {
   code: string;
@@ -8,9 +9,50 @@ interface WebPreviewProps {
   className?: string;
 }
 
+class ReactPreviewBoundary extends React.Component<
+  { children: React.ReactNode; resetKey: string },
+  { error: Error | null }
+> {
+  constructor(props: { children: React.ReactNode; resetKey: string }) {
+    super(props);
+    this.state = { error: null };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  componentDidUpdate(prevProps: { resetKey: string }) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="p-4 text-xs font-mono text-rose-700 bg-rose-50 border border-rose-200 rounded">
+          Erro ao renderizar componente React: {this.state.error.message}
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export const WebPreview: React.FC<WebPreviewProps> = ({ code, trackId, className = '' }) => {
   const [deviceMode, setDeviceMode] = useState<'desktop' | 'mobile'>('desktop');
   const [refreshKey, setRefreshKey] = useState(0);
+
+  const reactPreview = useMemo(() => {
+    if (trackId !== 'react') return null;
+    try {
+      const Comp = buildReactComponent(code);
+      return { Comp, error: null as string | null };
+    } catch (err: any) {
+      return { Comp: null, error: err?.message || String(err) };
+    }
+  }, [code, trackId, refreshKey]);
 
   const srcDoc = useMemo(() => {
     if (trackId === 'html') {
@@ -101,6 +143,13 @@ export const WebPreview: React.FC<WebPreviewProps> = ({ code, trackId, className
     return `<!DOCTYPE html><html><body><pre>${code}</pre></body></html>`;
   }, [code, trackId]);
 
+  const urlLabel =
+    trackId === 'html'
+      ? 'localhost:3000/index.html'
+      : trackId === 'css'
+      ? 'localhost:3000/styles.css'
+      : 'localhost:3000/App.jsx';
+
   return (
     <div className={`flex flex-col h-full bg-[#070d16] border border-slate-800 rounded-lg overflow-hidden ${className}`}>
       {/* Barra do Navegador Simulado */}
@@ -116,9 +165,7 @@ export const WebPreview: React.FC<WebPreviewProps> = ({ code, trackId, className
           {/* Barra de endereço URL */}
           <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#141f30] border border-slate-700/80 text-slate-300 font-mono text-[11px] truncate max-w-[200px] sm:max-w-[320px]">
             <Globe className="w-3 h-3 text-[#6fb7db] shrink-0" />
-            <span className="truncate">
-              {trackId === 'html' ? 'localhost:3000/index.html' : 'localhost:3000/styles.css'}
-            </span>
+            <span className="truncate">{urlLabel}</span>
           </div>
         </div>
 
@@ -154,20 +201,38 @@ export const WebPreview: React.FC<WebPreviewProps> = ({ code, trackId, className
         </div>
       </div>
 
-      {/* Área de Visualização do iframe */}
+      {/* Área de Visualização */}
       <div className="flex-1 bg-[#1e293b]/50 overflow-auto flex items-center justify-center p-2 relative">
         <div
-          className={`h-full bg-white transition-all duration-200 shadow-lg rounded overflow-hidden ${
+          className={`h-full bg-white transition-all duration-200 shadow-lg rounded overflow-auto ${
             deviceMode === 'mobile' ? 'w-[375px] max-w-full border-2 border-slate-700' : 'w-full'
           }`}
         >
-          <iframe
-            key={refreshKey}
-            srcDoc={srcDoc}
-            title="Preview Web"
-            sandbox="allow-scripts"
-            className="w-full h-full border-none bg-white"
-          />
+          {trackId === 'react' ? (
+            <div className="p-5 text-slate-900 font-sans min-h-full">
+              {reactPreview?.error ? (
+                <div className="p-3 rounded border border-rose-300 bg-rose-50 text-xs font-mono text-rose-700">
+                  Erro de sintaxe JSX: {reactPreview.error}
+                </div>
+              ) : reactPreview?.Comp ? (
+                <ReactPreviewBoundary resetKey={`${code}-${refreshKey}`}>
+                  <reactPreview.Comp />
+                </ReactPreviewBoundary>
+              ) : (
+                <p className="text-xs text-slate-500">
+                  Defina um componente <code className="font-mono">function App()</code> para visualizar ao vivo.
+                </p>
+              )}
+            </div>
+          ) : (
+            <iframe
+              key={refreshKey}
+              srcDoc={srcDoc}
+              title="Preview Web"
+              sandbox="allow-scripts"
+              className="w-full h-full border-none bg-white"
+            />
+          )}
         </div>
       </div>
     </div>

@@ -138,6 +138,54 @@ export const LanguageIcon: React.FC<LanguageIconProps> = ({ trackId, className =
         </svg>
       );
 
+    case 'sql':
+    case 'mysql':
+    case 'postgresql':
+      return (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 32 32"
+          className={`shrink-0 inline-block ${className}`}
+        >
+          <ellipse cx="16" cy="7.5" rx="10" ry="4" fill="#10b981" />
+          <path fill="#059669" d="M6 7.5v5.5c0 2.21 4.48 4 10 4s10-1.79 10-4V7.5c0 2.21-4.48 4-10 4s-10-1.79-10-4z" />
+          <path fill="#047857" d="M6 14v5.5c0 2.21 4.48 4 10 4s10-1.79 10-4V14c0 2.21-4.48 4-10 4s-10-1.79-10-4z" />
+          <path fill="#065f46" d="M6 20.5v4c0 2.21 4.48 4 10 4s10-1.79 10-4v-4c0 2.21-4.48 4-10 4s-10-1.79-10-4z" />
+        </svg>
+      );
+
+    case 'react':
+    case 'jsx':
+      return (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 32 32"
+          className={`shrink-0 inline-block ${className}`}
+        >
+          <circle cx="16" cy="16" r="2.6" fill="#61dafb" />
+          <ellipse cx="16" cy="16" rx="12.5" ry="4.8" fill="none" stroke="#61dafb" strokeWidth="1.6" />
+          <ellipse cx="16" cy="16" rx="12.5" ry="4.8" fill="none" stroke="#61dafb" strokeWidth="1.6" transform="rotate(60 16 16)" />
+          <ellipse cx="16" cy="16" rx="12.5" ry="4.8" fill="none" stroke="#61dafb" strokeWidth="1.6" transform="rotate(120 16 16)" />
+        </svg>
+      );
+
+    case 'nodejs':
+    case 'node':
+      return (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 32 32"
+          className={`shrink-0 inline-block ${className}`}
+        >
+          <path fill="#539e43" d="M16 2.5L28 9.25v13.5L16 29.5 4 22.75V9.25z" />
+          <path fill="#68bd45" d="M16 2.5L28 9.25v13.5L16 29.5V2.5z" opacity="0.55" />
+          <path
+            fill="#fff"
+            d="M16 9.5c-3.5 0-6 2.2-6 5.5 0 2.4 1.3 4.3 3.4 5.1v-2.4c-.9-.5-1.4-1.4-1.4-2.6 0-1.9 1.6-3.3 4-3.3 2.4 0 4 1.4 4 3.3 0 1.4-.7 2.4-1.9 2.9v2.3c2.4-.7 3.9-2.6 3.9-5.2 0-3.3-2.5-5.6-6-5.6zm-1 7v6h2v-6h-2z"
+          />
+        </svg>
+      );
+
     case 'github':
     case 'git':
       return (

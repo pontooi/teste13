@@ -10,12 +10,15 @@ import { Bot, Terminal } from 'lucide-react';
 
 type PlaygroundLang = Exclude<TrackId, 'github'>;
 
-const ALL_LANGUAGES: PlaygroundLang[] = ['java', 'python', 'javascript', 'c', 'cpp', 'csharp', 'html', 'css'];
+const ALL_LANGUAGES: PlaygroundLang[] = ['java', 'python', 'javascript', 'react', 'nodejs', 'sql', 'c', 'cpp', 'csharp', 'html', 'css'];
 
 const LANGUAGE_LABELS: Record<PlaygroundLang, string> = {
   java: 'JAVA',
   python: 'PYTHON',
   javascript: 'JAVASCRIPT',
+  react: 'REACT',
+  nodejs: 'NODE.JS',
+  sql: 'SQL',
   c: 'C',
   cpp: 'C++',
   csharp: 'C#',
@@ -281,6 +284,40 @@ const PRESETS: Record<PlaygroundLang, { name: string; code: string }[]> = {
 }`,
     },
   ],
+  sql: [
+    {
+      name: 'Relatório com INNER JOIN',
+      code: `-- Tabelas disponíveis: alunos, cursos, matriculas, produtos\nSELECT a.nome, c.titulo, m.progresso, m.status\nFROM matriculas m\nINNER JOIN alunos a ON m.aluno_id = a.id\nINNER JOIN cursos c ON m.curso_id = c.id\nORDER BY m.progresso DESC;`,
+    },
+    {
+      name: 'Agregação por Categoria',
+      code: `SELECT categoria, COUNT(*) AS qtd, AVG(preco) AS media_preco\nFROM produtos\nGROUP BY categoria\nORDER BY media_preco DESC;`,
+    },
+    {
+      name: 'Criar, Inserir e Consultar',
+      code: `CREATE TABLE projetos (id INT, titulo VARCHAR(80), stack VARCHAR(40));\nINSERT INTO projetos (id, titulo, stack) VALUES (1, 'Portal DualDev', 'React + Node');\nINSERT INTO projetos (id, titulo, stack) VALUES (2, 'API Financeira', 'Node + SQL');\nSELECT * FROM projetos;`,
+    },
+  ],
+  react: [
+    {
+      name: 'Contador Interativo com useState',
+      code: `import { useState } from 'react';\n\nexport default function App() {\n  const [cliques, setCliques] = useState(0);\n\n  return (\n    <div style={{ fontFamily: 'sans-serif', padding: 16 }}>\n      <h2 style={{ color: '#61dafb', marginTop: 0 }}>Playground React Ao Vivo</h2>\n      <p>Você clicou <strong>{cliques}</strong> vez(es).</p>\n      <button\n        onClick={() => setCliques((c) => c + 1)}\n        style={{ background: '#ffbe82', color: '#0b101b', border: 'none', padding: '8px 14px', borderRadius: 8, fontWeight: 'bold', cursor: 'pointer' }}\n      >\n        Incrementar +1\n      </button>\n    </div>\n  );\n}`,
+    },
+    {
+      name: 'Lista Dinâmica & Filtro',
+      code: `import { useState } from 'react';\n\nexport default function App() {\n  const [busca, setBusca] = useState('');\n  const trilhas = ['SQL Relacional', 'React Hooks', 'Node.js APIs', 'TypeScript'];\n  const filtradas = trilhas.filter((t) => t.toLowerCase().includes(busca.toLowerCase()));\n\n  return (\n    <div style={{ fontFamily: 'sans-serif', padding: 16 }}>\n      <input\n        value={busca}\n        onChange={(e) => setBusca(e.target.value)}\n        placeholder="Filtrar trilhas..."\n        style={{ padding: 8, borderRadius: 6, border: '1px solid #334155', marginBottom: 12 }}\n      />\n      <ul>\n        {filtradas.map((item) => <li key={item}>{item}</li>)}\n      </ul>\n    </div>\n  );\n}`,
+    },
+  ],
+  nodejs: [
+    {
+      name: 'Servidor HTTP & Rota JSON',
+      code: `const http = require('http');\n\nconst server = http.createServer((req, res) => {\n  if (req.url === '/api/status') {\n    res.writeHead(200, { 'Content-Type': 'application/json' });\n    return res.end(JSON.stringify({ status: 'online', node: process.version }));\n  }\n  res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });\n  res.end('Servidor Node.js ativo no DualDev!');\n});\n\nserver.listen(3000, () => console.log('Servidor escutando na porta 3000'));`,
+    },
+    {
+      name: 'fs/promises, Crypto & Eventos',
+      code: `const fsp = require('fs/promises');\nconst crypto = require('crypto');\nconst { EventEmitter } = require('events');\n\nconst bus = new EventEmitter();\nbus.on('log', (msg) => console.log('[EVENTO]', msg));\n\nconst usuarios = JSON.parse(await fsp.readFile('usuarios.json', 'utf8'));\nbus.emit('log', \`Carregados \${usuarios.length} usuários | Sessão: \${crypto.randomUUID()}\`);`,
+    },
+  ],
 };
 
 export const PlaygroundPage: React.FC = () => {
@@ -293,7 +330,7 @@ export const PlaygroundPage: React.FC = () => {
   const [selectedPresetIndex, setSelectedPresetIndex] = useState<number>(0);
   const [code, setCode] = useState<string>(PRESETS[initialLanguage][0].code);
   const [activeConsoleTab, setActiveConsoleTab] = useState<'output' | 'tests' | 'preview'>(
-    initialLanguage === 'html' || initialLanguage === 'css' ? 'preview' : 'output'
+    initialLanguage === 'html' || initialLanguage === 'css' || initialLanguage === 'react' ? 'preview' : 'output'
   );
   const [isAiOpen, setIsAiOpen] = useState(false);
 
@@ -309,7 +346,7 @@ export const PlaygroundPage: React.FC = () => {
     setSelectedPresetIndex(0);
     setCode(PRESETS[lang][0].code);
     clearOutput();
-    if (lang === 'html' || lang === 'css') {
+    if (lang === 'html' || lang === 'css' || lang === 'react') {
       setActiveConsoleTab('preview');
     } else {
       setActiveConsoleTab('output');
@@ -317,7 +354,7 @@ export const PlaygroundPage: React.FC = () => {
   };
 
   const handleRun = () => {
-    if (selectedLanguage === 'html' || selectedLanguage === 'css') {
+    if (selectedLanguage === 'html' || selectedLanguage === 'css' || selectedLanguage === 'react') {
       setActiveConsoleTab('preview');
     }
     runCode(selectedLanguage, code);
@@ -334,7 +371,7 @@ export const PlaygroundPage: React.FC = () => {
             <span>Playground Livre</span>
           </h1>
           <p className="text-xs text-slate-400 mt-0.5">
-            Escreva e execute códigos livremente em 8 tecnologias com visualização e console ao vivo.
+            Escreva e execute códigos livremente em {ALL_LANGUAGES.length} tecnologias com visualização e console ao vivo.
           </p>
         </div>
 
